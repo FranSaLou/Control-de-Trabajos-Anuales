@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>Control de Trabajos & Inspecciones · by Fran SaLou</title>
   <style>
     :root {
@@ -39,6 +43,8 @@
     .btn:hover { background: rgba(255,255,255,.2); }
     .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-accent:hover { background: var(--accent-hover); }
+    .btn-install { background: #10b981; border-color: #10b981; color: #fff; }
+    .btn-install:hover { background: #059669; }
     .btn-light { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-light:hover { background: #f8fafc; }
     .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
@@ -119,7 +125,7 @@
         </div>
       </div>
       <div class="toolbar">
-        <button class="btn btn-accent" id="btnInstall" style="display:none;" onclick="installApp()">Instalar App</button>
+        <button class="btn btn-install" id="btnInstall" style="display:none;" onclick="installApp()">Instalar App</button>
         <button class="btn btn-accent" onclick="openJobModal()">+ Nuevo Trabajo</button>
         <button class="btn" onclick="copyWhatsApp()">WhatsApp</button>
         <button class="btn" onclick="exportCSV()">Exportar CSV</button>
@@ -260,11 +266,14 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-title">Datos y Restauración</div>
-          <p class="kpi-note" style="margin-bottom:12px;">
-            Los cambios se guardan automáticamente en este navegador. Podés restaurar los datos originales de la planilla en cualquier momento.
+          <div class="card-title">Instalación y Respaldo</div>
+          <p class="kpi-note" id="installStatusNote" style="margin-bottom:12px;">
+            Publicá los archivos en GitHub Pages (HTTPS) o servidor local (HTTP) para habilitar la instalación nativa en PC y celular.
           </p>
-          <button class="btn btn-danger" onclick="restoreOriginalData()">Restaurar datos originales</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-install" id="btnInstallSettings" style="display:none;" onclick="installApp()">Instalar App ahora</button>
+            <button class="btn btn-danger" onclick="restoreOriginalData()">Restaurar datos originales</button>
+          </div>
         </div>
       </div>
     </section>
@@ -385,6 +394,15 @@
       e.preventDefault();
       deferredPrompt = e;
       document.getElementById("btnInstall").style.display = "inline-block";
+      document.getElementById("btnInstallSettings").style.display = "inline-block";
+      document.getElementById("installStatusNote").textContent = "Esta aplicación está lista para instalarse como app nativa en tu dispositivo.";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      document.getElementById("btnInstall").style.display = "none";
+      document.getElementById("btnInstallSettings").style.display = "none";
+      document.getElementById("installStatusNote").textContent = "Aplicación instalada correctamente.";
     });
 
     function installApp() {
@@ -393,22 +411,12 @@
       deferredPrompt.userChoice.then(() => {
         deferredPrompt = null;
         document.getElementById("btnInstall").style.display = "none";
+        document.getElementById("btnInstallSettings").style.display = "none";
       });
     }
 
     if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
-      const swCode = `
-        const CACHE = "fsl-ili-cache-v1";
-        self.addEventListener("install", e => {
-          e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./manifest.webmanifest"]).catch(() => {})));
-        });
-        self.addEventListener("fetch", e => {
-          e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match("./index.html"))));
-        });
-      `;
-      const blob = new Blob([swCode], { type: "application/javascript" });
-      const swUrl = URL.createObjectURL(blob);
-      navigator.serviceWorker.register(swUrl).catch(() => {});
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
     function loadState() {

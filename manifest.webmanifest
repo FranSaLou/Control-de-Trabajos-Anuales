@@ -1,0 +1,12 @@
+{
+  "name": "Control de Trabajos & Inspecciones",
+  "short_name": "Control ILI",
+  "description": "Gestión de Ductos, Herramientas y Cronograma Anual · by Fran SaLou",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f172a",
+  "icons": []
+}

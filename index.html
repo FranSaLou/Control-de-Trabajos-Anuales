@@ -33,7 +33,7 @@
     body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; padding-bottom: 56px; }
 
     header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
-    .header-inner { max-width: 1360px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .header-inner { max-width: 1420px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge { background: var(--accent); color: #fff; font-weight: 800; padding: 6px 10px; border-radius: 8px; font-size: 14px; }
     .brand-title { font-size: 16px; font-weight: 700; }
@@ -52,11 +52,73 @@
     .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .btn-danger:hover { background: #fecaca; }
 
-    .tabs { max-width: 1360px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; border-top: 1px solid rgba(255,255,255,.12); overflow-x: auto; }
+    /* Botones de estado al final de cada línea */
+    .state-group { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+    .btn-exec {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #f87171;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: .62;
+      transition: all .15s ease;
+    }
+    .btn-exec.active {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #b91c1c;
+      opacity: 1;
+      box-shadow: 0 1px 4px rgba(220, 38, 38, .35);
+    }
+
+    .btn-done {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #4ade80;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: .62;
+      transition: all .15s ease;
+    }
+    .btn-done.active {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+      opacity: 1;
+      box-shadow: 0 1px 4px rgba(22, 163, 74, .35);
+    }
+
+    .btn-date {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-date:hover { background: #dbeafe; }
+    .btn-date.has-date {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1e40af;
+    }
+
+    .tabs { max-width: 1420px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; border-top: 1px solid rgba(255,255,255,.12); overflow-x: auto; }
     .tab-btn { background: none; border: none; border-bottom: 3px solid transparent; color: rgba(255,255,255,.72); padding: 10px 14px; cursor: pointer; font-weight: 600; white-space: nowrap; }
     .tab-btn.active { color: #fff; border-bottom-color: var(--accent); }
 
-    .container { max-width: 1360px; margin: 18px auto 0; padding: 0 16px; }
+    .container { max-width: 1420px; margin: 18px auto 0; padding: 0 16px; }
     .panel { display: none; }
     .panel.active { display: block; }
 
@@ -97,6 +159,7 @@
     .badge-ok { background: #dcfce7; color: #166534; }
     .badge-warn { background: #fef3c7; color: #92400e; }
     .badge-err { background: #fee2e2; color: #991b1b; }
+    .badge-exec { background: #fee2e2; color: #991b1b; }
 
     .cal-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .cal-left, .cal-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -120,7 +183,7 @@
     .toast-wrap { position: fixed; bottom: 18px; right: 18px; z-index: 90; display: flex; flex-direction: column; gap: 8px; max-width: calc(100vw - 36px); }
     .toast { background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 20px rgba(0,0,0,.25); border-left: 4px solid var(--accent); }
 
-    footer { max-width: 1360px; margin: 28px auto 0; padding: 0 16px; text-align: center; font-size: 12px; color: var(--muted); }
+    footer { max-width: 1420px; margin: 28px auto 0; padding: 0 16px; text-align: center; font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -166,7 +229,8 @@
             <option value="">Todos los estados</option>
             <option value="contratada">Contratada / Contratado</option>
             <option value="licitando">Licitando</option>
-            <option value="listo">Listo</option>
+            <option value="ejecucion">En ejecución</option>
+            <option value="listo">Finalizado / Listo</option>
           </select>
           <select class="select" id="fTool" onchange="renderJobs()">
             <option value="">Todas las herramientas</option>
@@ -305,8 +369,8 @@
               <option value="Licitando">Licitando</option>
             </select>
           </div>
-          <div class="field"><label id="fldFechaRef">Fecha / Ref.</label><input class="input" id="f_fechaRef" /></div>
-          <div class="field"><label id="fldEstadoFinal">Estado final (ej. listo)</label><input class="input" id="f_estadoFinal" /></div>
+          <div class="field"><label id="fldFechaRef">Fecha / Ref. / Finalización</label><input class="input" id="f_fechaRef" /></div>
+          <div class="field"><label id="fldEstadoFinal">Estado final (ej. listo / en ejecución)</label><input class="input" id="f_estadoFinal" /></div>
           <div class="field" style="grid-column:1 / -1;"><label id="fldNotas">Notas de campo</label><input class="input" id="f_notas" /></div>
         </div>
         <div class="checks-row">
@@ -321,6 +385,25 @@
           <button type="submit" class="btn btn-accent" id="btnSaveJob">Guardar</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Fecha de Finalización -->
+  <div class="modal-backdrop" id="finishDateModal" onclick="handleBackdropClick(event, 'finishDateModal')">
+    <div class="modal" style="max-width:420px;" onclick="event.stopPropagation()">
+      <h3 id="finishDateTitle">Fecha de finalización</h3>
+      <p class="kpi-note" id="finishDateHint" style="margin:6px 0 12px;"></p>
+      <div class="field">
+        <label id="finishDateLabel">Fecha de finalización</label>
+        <input class="input" type="date" id="finishDateInput" />
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-light" id="btnClearFinishDate" onclick="clearFinishDate()">Limpiar fecha</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-light" id="btnCancelFinishDate" onclick="closeFinishDateModal()">Cancelar</button>
+          <button type="button" class="btn btn-accent" id="btnSaveFinishDate" onclick="saveFinishDate()">Guardar fecha</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -376,7 +459,8 @@
         allStatuses: "Todos los estados",
         statusContracted: "Contratada / Contratado",
         statusBidding: "Licitando",
-        statusReady: "Listo",
+        statusExec: "En ejecución",
+        statusReady: "Finalizado / Listo",
         allTools: "Todas las herramientas",
         toolLimp: "Limpieza",
         toolPlacas: "Placas",
@@ -387,19 +471,22 @@
         kpiTotalJobs: "Total de Trabajos",
         kpiContractedBidding: (c, l) => `${c} contratados · ${l} licitando`,
         kpiKmTotal: "Longitud Informada",
-        kpiReadyCount: (r) => `${r} trabajos marcados como "listo"`,
+        kpiReadyCount: (r, e) => `${r} finalizados · ${e} en ejecución`,
         kpiToolsTitle: "Herramientas y Servicios a Utilizar",
         kpiOfJobs: (n, t) => `${n} de ${t} trabajos`,
         kpiOpStatus: "Estado Operativo",
-        kpiReadyNote: 'Con avance "listo" registrado',
+        kpiReadyNote: 'Con avance "listo" / finalizado registrado',
         kpiBiddingTitle: "Licitaciones Activas",
         kpiBiddingNote: "Pendientes de adjudicación",
         alertFaltaOC: (n) => `Falta OC: ${n}`,
         alertSinNI: (n) => `Sin NI: ${n}`,
         alertDiam: (n) => `Diámetro "?": ${n}`,
-        th: ["#","NI","Cliente","Locación","Ducto","Tramo","Ø","Long.","Limp.","Placas","Geo","MFL","TFI","Adic.","Status","Avance","Notas","Acciones"],
+        th: ["#","NI","Cliente","Locación","Ducto","Tramo","Ø","Long.","Limp.","Placas","Geo","MFL","TFI","Adic.","Status","Avance","Notas","Estado y Fecha"],
         editBtn: "Editar",
         delBtn: "Borrar",
+        execBtn: "En ejecución",
+        doneBtn: "Finalizado",
+        dateBtnLabel: "Fecha fin",
         year: "Año:",
         month: "Mes:",
         allYear: "Todo el año (12 meses)",
@@ -437,15 +524,23 @@
         fldAdic: "Adicional",
         fldStatus: "Status",
         fldFechaRef: "Fecha / Ref.",
-        fldEstadoFinal: "Estado final (ej. listo)",
+        fldEstadoFinal: "Estado final (ej. listo / en ejecución)",
         fldNotas: "Notas de campo",
         cancelBtn: "Cancelar",
         saveBtn: "Guardar",
-        confirmBtn: "Confirmar",
+        clearDateBtn: "Limpiar fecha",
+        saveDateBtn: "Guardar fecha",
+        finishDateTitle: (id, cli) => `Fecha de finalización · #${id} ${cli}`,
+        finishDateHint: "Seleccioná o modificá la fecha en que finalizó el trabajo.",
+        finishDateLabel: "Fecha de finalización",
         toastCopied: "Resumen copiado al portapapeles.",
         toastImported: "Respaldo importado.",
         toastInvalidJson: "Archivo JSON inválido.",
         toastRestored: "Datos originales restaurados.",
+        toastMarkedExec: (id) => `Trabajo #${id} marcado en ejecución.`,
+        toastMarkedDone: (id) => `Trabajo #${id} marcado como finalizado.`,
+        toastDateSaved: (id) => `Fecha de finalización guardada en #${id}.`,
+        toastDateCleared: (id) => `Fecha de finalización quitada en #${id}.`,
         confirmDeleteJob: "¿Eliminar este trabajo?",
         confirmDeleteCrew: (name) => `¿Borrar la cuadrilla "${name}"?`,
         confirmRestore: "¿Restaurar todos los datos originales de la planilla?",
@@ -476,7 +571,8 @@
         allStatuses: "All statuses",
         statusContracted: "Contracted",
         statusBidding: "Bidding",
-        statusReady: "Ready",
+        statusExec: "In execution",
+        statusReady: "Completed / Ready",
         allTools: "All tools",
         toolLimp: "Cleaning",
         toolPlacas: "Gauging",
@@ -487,19 +583,22 @@
         kpiTotalJobs: "Total Jobs",
         kpiContractedBidding: (c, l) => `${c} contracted · ${l} bidding`,
         kpiKmTotal: "Reported Length",
-        kpiReadyCount: (r) => `${r} jobs marked as "listo"`,
+        kpiReadyCount: (r, e) => `${r} completed · ${e} in execution`,
         kpiToolsTitle: "Tools & Services to Use",
         kpiOfJobs: (n, t) => `${n} of ${t} jobs`,
         kpiOpStatus: "Operational Status",
-        kpiReadyNote: 'With "listo" progress recorded',
+        kpiReadyNote: 'With "listo" / completed progress recorded',
         kpiBiddingTitle: "Active Bids",
         kpiBiddingNote: "Awaiting award",
         alertFaltaOC: (n) => `Missing PO: ${n}`,
         alertSinNI: (n) => `No NI: ${n}`,
         alertDiam: (n) => `Diameter "?": ${n}`,
-        th: ["#","NI","Client","Location","Pipeline","Section","Ø","Length","Clean.","Gauge","Geo","MFL","TFI","Add.","Status","Progress","Notes","Actions"],
+        th: ["#","NI","Client","Location","Pipeline","Section","Ø","Length","Clean.","Gauge","Geo","MFL","TFI","Add.","Status","Progress","Notes","Status & Date"],
         editBtn: "Edit",
         delBtn: "Delete",
+        execBtn: "In execution",
+        doneBtn: "Completed",
+        dateBtnLabel: "End date",
         year: "Year:",
         month: "Month:",
         allYear: "Full year (12 months)",
@@ -537,15 +636,23 @@
         fldAdic: "Additional",
         fldStatus: "Status",
         fldFechaRef: "Date / Ref.",
-        fldEstadoFinal: "Final status (e.g. listo)",
+        fldEstadoFinal: "Final status (e.g. listo / in execution)",
         fldNotas: "Field notes",
         cancelBtn: "Cancel",
         saveBtn: "Save",
-        confirmBtn: "Confirm",
+        clearDateBtn: "Clear date",
+        saveDateBtn: "Save date",
+        finishDateTitle: (id, cli) => `Completion date · #${id} ${cli}`,
+        finishDateHint: "Select or update the job completion date.",
+        finishDateLabel: "Completion date",
         toastCopied: "Summary copied to clipboard.",
         toastImported: "Backup imported.",
         toastInvalidJson: "Invalid JSON file.",
         toastRestored: "Original data restored.",
+        toastMarkedExec: (id) => `Job #${id} marked as in execution.`,
+        toastMarkedDone: (id) => `Job #${id} marked as completed.`,
+        toastDateSaved: (id) => `Completion date saved for #${id}.`,
+        toastDateCleared: (id) => `Completion date cleared for #${id}.`,
         confirmDeleteJob: "Delete this job?",
         confirmDeleteCrew: (name) => `Delete crew "${name}"?`,
         confirmRestore: "Restore all original sheet data?",
@@ -576,7 +683,8 @@
         allStatuses: "Todos os status",
         statusContracted: "Contratada / Contratado",
         statusBidding: "Licitação",
-        statusReady: "Pronto",
+        statusExec: "Em execução",
+        statusReady: "Finalizado / Pronto",
         allTools: "Todas as ferramentas",
         toolLimp: "Limpeza",
         toolPlacas: "Placas",
@@ -587,19 +695,22 @@
         kpiTotalJobs: "Total de Trabalhos",
         kpiContractedBidding: (c, l) => `${c} contratados · ${l} licitando`,
         kpiKmTotal: "Extensão Informada",
-        kpiReadyCount: (r) => `${r} trabalhos marcados como "listo"`,
+        kpiReadyCount: (r, e) => `${r} finalizados · ${e} em execução`,
         kpiToolsTitle: "Ferramentas e Serviços a Utilizar",
         kpiOfJobs: (n, t) => `${n} de ${t} trabalhos`,
         kpiOpStatus: "Status Operacional",
-        kpiReadyNote: 'Com avanço "listo" registrado',
+        kpiReadyNote: 'Com avanço "listo" / finalizado registrado',
         kpiBiddingTitle: "Licitações Ativas",
         kpiBiddingNote: "Aguardando adjudicação",
         alertFaltaOC: (n) => `Falta OC: ${n}`,
         alertSinNI: (n) => `Sem NI: ${n}`,
         alertDiam: (n) => `Diâmetro "?": ${n}`,
-        th: ["#","NI","Cliente","Localidade","Duto","Trecho","Ø","Comp.","Limp.","Placas","Geo","MFL","TFI","Adic.","Status","Avanço","Notas","Ações"],
+        th: ["#","NI","Cliente","Localidade","Duto","Trecho","Ø","Comp.","Limp.","Placas","Geo","MFL","TFI","Adic.","Status","Avanço","Notas","Status e Data"],
         editBtn: "Editar",
         delBtn: "Excluir",
+        execBtn: "Em execução",
+        doneBtn: "Finalizado",
+        dateBtnLabel: "Data fim",
         year: "Ano:",
         month: "Mês:",
         allYear: "Ano inteiro (12 meses)",
@@ -637,15 +748,23 @@
         fldAdic: "Adicional",
         fldStatus: "Status",
         fldFechaRef: "Data / Ref.",
-        fldEstadoFinal: "Status final (ex. listo)",
+        fldEstadoFinal: "Status final (ex. listo / em execução)",
         fldNotas: "Notas de campo",
         cancelBtn: "Cancelar",
         saveBtn: "Salvar",
-        confirmBtn: "Confirmar",
+        clearDateBtn: "Limpar data",
+        saveDateBtn: "Salvar data",
+        finishDateTitle: (id, cli) => `Data de finalização · #${id} ${cli}`,
+        finishDateHint: "Selecione ou atualize a data de finalização do trabalho.",
+        finishDateLabel: "Data de finalização",
         toastCopied: "Resumo copiado para a área de transferência.",
         toastImported: "Backup importado.",
         toastInvalidJson: "Arquivo JSON inválido.",
         toastRestored: "Dados originais restaurados.",
+        toastMarkedExec: (id) => `Trabalho #${id} marcado em execução.`,
+        toastMarkedDone: (id) => `Trabalho #${id} marcado como finalizado.`,
+        toastDateSaved: (id) => `Data de finalização salva em #${id}.`,
+        toastDateCleared: (id) => `Data de finalização removida em #${id}.`,
         confirmDeleteJob: "Excluir este trabalho?",
         confirmDeleteCrew: (name) => `Excluir a equipe "${name}"?`,
         confirmRestore: "Restaurar todos os dados originais da planilha?",
@@ -663,38 +782,38 @@
     }
 
     const INITIAL_JOBS = [
-      { id: 1, ni: "5018", cliente: "ERAMET", locacion: "Puna", ducto: "Tramo 3", tramo: "Pocitos – Fenix", pulgada: "6”", long: "134 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 2, ni: "4995", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Los Bastos – U.Lact", pulgada: "6”", long: "15 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "20/02", estadoFinal: "listo", notas: "" },
-      { id: 3, ni: "4795", cliente: "V. Contreras", locacion: "Neuquén", ducto: "Oleoducto", tramo: "BEC – TP AM", pulgada: "12”", long: "42 km", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "", tipo: "Obra", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 4, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 5, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 6, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 7, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 8, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 9, ni: "5132", cliente: "Central Puerto", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "TGN – Central Puerto", pulgada: "12”", long: "15 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 10, ni: "5035", cliente: "TSM", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "", pulgada: "18”", long: "16 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 11, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 12, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 13, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 14, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 15, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 16, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 17, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 18, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "14”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 19, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 20, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 21, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 22, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 23, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "30”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 24, ni: "Falta OC", cliente: "Litoral Gas", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "", pulgada: "16”", long: "18 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 25, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "SCH – Tratayen", pulgada: "18”", long: "75 km", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 26, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "BM – PM87", pulgada: "16”", long: "24 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 27, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ELM – ADLA", pulgada: "12”", long: "67 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 28, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ELM – ADLA", pulgada: "18”", long: "28 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 29, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ADLA – BM", pulgada: "12”", long: "56 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 30, ni: "", cliente: "TECHINT", locacion: "Rio Negro", ducto: "Obre", tramo: "PK 406 - PK 437", pulgada: '30"', long: "30 km", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "", tipo: "", status: "contratado", fechaRef: "24/02", estadoFinal: "listo", notas: "" },
-      { id: 31, ni: "", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "8”", long: "5 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Licitando", fechaRef: "", estadoFinal: "", notas: "" },
-      { id: 32, ni: "", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Oleoducto", tramo: "", pulgada: "3”", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Licitando", fechaRef: "", estadoFinal: "", notas: "" }
+      { id: 1, ni: "5018", cliente: "ERAMET", locacion: "Puna", ducto: "Tramo 3", tramo: "Pocitos – Fenix", pulgada: "6”", long: "134 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 2, ni: "4995", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Los Bastos – U.Lact", pulgada: "6”", long: "15 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "20/02", estadoFinal: "listo", fechaFin: "", notas: "" },
+      { id: 3, ni: "4795", cliente: "V. Contreras", locacion: "Neuquén", ducto: "Oleoducto", tramo: "BEC – TP AM", pulgada: "12”", long: "42 km", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "", tipo: "Obra", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 4, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 5, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 6, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 7, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 8, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 9, ni: "5132", cliente: "Central Puerto", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "TGN – Central Puerto", pulgada: "12”", long: "15 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 10, ni: "5035", cliente: "TSM", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "", pulgada: "18”", long: "16 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 11, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 12, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 13, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 14, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 15, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 16, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 17, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 18, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "14”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 19, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 20, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 21, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 22, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 23, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "30”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 24, ni: "Falta OC", cliente: "Litoral Gas", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "", pulgada: "16”", long: "18 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 25, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "SCH – Tratayen", pulgada: "18”", long: "75 km", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 26, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "BM – PM87", pulgada: "16”", long: "24 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 27, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ELM – ADLA", pulgada: "12”", long: "67 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 28, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ELM – ADLA", pulgada: "18”", long: "28 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 29, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ADLA – BM", pulgada: "12”", long: "56 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 30, ni: "", cliente: "TECHINT", locacion: "Rio Negro", ducto: "Obre", tramo: "PK 406 - PK 437", pulgada: '30"', long: "30 km", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "", tipo: "", status: "contratado", fechaRef: "24/02", estadoFinal: "listo", fechaFin: "", notas: "" },
+      { id: 31, ni: "", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "8”", long: "5 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Licitando", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" },
+      { id: 32, ni: "", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Oleoducto", tramo: "", pulgada: "3”", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Licitando", fechaRef: "", estadoFinal: "", fechaFin: "", notas: "" }
     ];
 
     const INITIAL_CREWS = [
@@ -737,10 +856,50 @@
       return rows;
     }
 
-    const STORAGE_KEY = "fsl_control_inspecciones_v3";
+    const STORAGE_KEY = "fsl_control_inspecciones_v4";
     let state = loadState();
     let deferredPrompt = null;
     let alertMode = "";
+    let activeFinishDateJobId = null;
+
+    function isJobDone(job) {
+      const ef = String(job?.estadoFinal || "").toLowerCase();
+      return ef.includes("listo") || ef.includes("finaliz") || ef.includes("complet");
+    }
+
+    function isJobExecuting(job) {
+      if (isJobDone(job)) return false;
+      const ef = String(job?.estadoFinal || "").toLowerCase();
+      const st = String(job?.status || "").toLowerCase();
+      return ef.includes("ejec") || ef.includes("curso") || ef.includes("progreso") || st.includes("ejec");
+    }
+
+    function getDisplayDate(job) {
+      return String(job?.fechaFin || "").trim() || String(job?.fechaRef || "").trim();
+    }
+
+    function toIsoDateForInput(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/);
+      if (m) {
+        const day = m[1].padStart(2, "0");
+        const month = m[2].padStart(2, "0");
+        let yr = m[3] ? m[3] : String(new Date().getFullYear());
+        if (yr.length === 2) yr = "20" + yr;
+        return `${yr}-${month}-${day}`;
+      }
+      return "";
+    }
+
+    function formatDateShort(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (isoMatch) return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1].slice(-2)}`;
+      return s;
+    }
 
     function showToast(msg) {
       const wrap = document.getElementById("toastWrap");
@@ -834,11 +993,11 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fsl_control_inspecciones_v2");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fsl_control_inspecciones_v3") || localStorage.getItem("fsl_control_inspecciones_v2");
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
-            jobs: Array.isArray(parsed.jobs) ? parsed.jobs : JSON.parse(JSON.stringify(INITIAL_JOBS)),
+            jobs: Array.isArray(parsed.jobs) ? parsed.jobs.map(j => Object.assign({ fechaFin: "" }, j)) : JSON.parse(JSON.stringify(INITIAL_JOBS)),
             schedule: sanitizeSchedule(parsed.schedule && parsed.schedule.length ? parsed.schedule : buildInitialSchedule()),
             crews: Array.isArray(parsed.crews) && parsed.crews.length ? parsed.crews.map(c => ({ name: normalizeCrewName(c.name), color: c.color || "#0284c7" })) : JSON.parse(JSON.stringify(INITIAL_CREWS)),
             settings: Object.assign({ lang: "es", theme: "slate", compact: false, highlightOC: true }, parsed.settings || {})
@@ -877,12 +1036,17 @@
       document.getElementById("tabBtn-settings").textContent = tr.tabSettings;
 
       document.getElementById("qSearch").placeholder = tr.searchPlaceholder;
+      const curStatusFilter = document.getElementById("fStatus").value;
       document.getElementById("fStatus").innerHTML = `
         <option value="">${tr.allStatuses}</option>
         <option value="contratada">${tr.statusContracted}</option>
         <option value="licitando">${tr.statusBidding}</option>
+        <option value="ejecucion">${tr.statusExec}</option>
         <option value="listo">${tr.statusReady}</option>
       `;
+      document.getElementById("fStatus").value = curStatusFilter;
+
+      const curToolFilter = document.getElementById("fTool").value;
       document.getElementById("fTool").innerHTML = `
         <option value="">${tr.allTools}</option>
         <option value="limp">${tr.toolLimp}</option>
@@ -892,6 +1056,7 @@
         <option value="tfi">${tr.toolTfi}</option>
         <option value="imu">${tr.toolImu}</option>
       `;
+      document.getElementById("fTool").value = curToolFilter;
 
       document.getElementById("jobsTheadRow").innerHTML = tr.th.map(h => `<th>${esc(h)}</th>`).join("");
 
@@ -933,6 +1098,11 @@
       document.getElementById("fldNotas").textContent = tr.fldNotas;
       document.getElementById("btnCancelJob").textContent = tr.cancelBtn;
       document.getElementById("btnSaveJob").textContent = tr.saveBtn;
+
+      document.getElementById("btnClearFinishDate").textContent = tr.clearDateBtn;
+      document.getElementById("btnCancelFinishDate").textContent = tr.cancelBtn;
+      document.getElementById("btnSaveFinishDate").textContent = tr.saveDateBtn;
+      document.getElementById("finishDateLabel").textContent = tr.finishDateLabel;
 
       updateInstallUI();
     }
@@ -993,7 +1163,8 @@
       const kmTotal = state.jobs.reduce((acc, j) => acc + parseKm(j.long), 0);
       const contratados = state.jobs.filter(j => String(j.status).toLowerCase().includes("contrat")).length;
       const licitando = state.jobs.filter(j => String(j.status).toLowerCase().includes("licit")).length;
-      const listos = state.jobs.filter(j => String(j.estadoFinal).toLowerCase().includes("listo")).length;
+      const listos = state.jobs.filter(j => isJobDone(j)).length;
+      const enEjec = state.jobs.filter(j => isJobExecuting(j)).length;
 
       const tools = [
         { key: "limp", label: tr.toolLimp, count: state.jobs.filter(j => j.limp).length },
@@ -1013,7 +1184,7 @@
         <div class="card">
           <div class="card-title">${tr.kpiKmTotal}</div>
           <div class="kpi-big">${formatKm(kmTotal)}</div>
-          <div class="kpi-note">${tr.kpiReadyCount(listos)}</div>
+          <div class="kpi-note">${tr.kpiReadyCount(listos, enEjec)}</div>
         </div>
         <div class="card" style="grid-column: 1 / -1;">
           <div class="card-title">${tr.kpiToolsTitle}</div>
@@ -1076,18 +1247,100 @@
         if (loc && j.locacion !== loc) return false;
         if (sta === "contratada" && !String(j.status).toLowerCase().includes("contrat")) return false;
         if (sta === "licitando" && !String(j.status).toLowerCase().includes("licit")) return false;
-        if (sta === "listo" && !String(j.estadoFinal).toLowerCase().includes("listo")) return false;
+        if (sta === "ejecucion" && !isJobExecuting(j)) return false;
+        if (sta === "listo" && !isJobDone(j)) return false;
         if (tool === "imu" && !String(j.adic).toUpperCase().includes("IMU")) return false;
         if (["limp", "placas", "geo", "mfl", "tfi"].includes(tool) && !j[tool]) return false;
         if (alertMode === "oc" && !String(j.ni).toLowerCase().includes("falta oc")) return false;
         if (alertMode === "sin_ni" && String(j.ni || "").trim() !== "") return false;
         if (alertMode === "diam" && String(j.pulgada || "").trim() !== "?") return false;
         if (q) {
-          const blob = `${j.ni} ${j.cliente} ${j.locacion} ${j.ducto} ${j.tramo} ${j.pulgada} ${j.tipo} ${j.notas}`.toLowerCase();
+          const blob = `${j.ni} ${j.cliente} ${j.locacion} ${j.ducto} ${j.tramo} ${j.pulgada} ${j.tipo} ${j.estadoFinal} ${j.fechaFin} ${j.notas}`.toLowerCase();
           if (!blob.includes(q)) return false;
         }
         return true;
       });
+    }
+
+    function setRowExecution(id) {
+      const job = state.jobs.find(x => x.id === id);
+      if (!job) return;
+      const tr = t();
+      if (isJobExecuting(job)) {
+        job.estadoFinal = "";
+      } else {
+        job.estadoFinal = "en ejecución";
+      }
+      saveState();
+      renderAll();
+      showToast(tr.toastMarkedExec(id));
+    }
+
+    function setRowFinished(id) {
+      const job = state.jobs.find(x => x.id === id);
+      if (!job) return;
+      const tr = t();
+      if (isJobDone(job)) {
+        job.estadoFinal = "";
+      } else {
+        job.estadoFinal = "listo";
+        if (!getDisplayDate(job)) {
+          const todayIso = new Date().toISOString().slice(0, 10);
+          job.fechaFin = todayIso;
+        }
+      }
+      saveState();
+      renderAll();
+      showToast(tr.toastMarkedDone(id));
+    }
+
+    function openFinishDateModal(id) {
+      const job = state.jobs.find(x => x.id === id);
+      if (!job) return;
+      const tr = t();
+      activeFinishDateJobId = id;
+      document.getElementById("finishDateTitle").textContent = tr.finishDateTitle(job.id, job.cliente);
+      document.getElementById("finishDateHint").textContent = tr.finishDateHint;
+      const existingIso = toIsoDateForInput(job.fechaFin || job.fechaRef || "");
+      const todayIso = new Date().toISOString().slice(0, 10);
+      document.getElementById("finishDateInput").value = existingIso || todayIso;
+      document.getElementById("finishDateModal").classList.add("open");
+    }
+
+    function closeFinishDateModal() {
+      activeFinishDateJobId = null;
+      document.getElementById("finishDateModal").classList.remove("open");
+    }
+
+    function saveFinishDate() {
+      if (activeFinishDateJobId === null) return;
+      const job = state.jobs.find(x => x.id === activeFinishDateJobId);
+      if (!job) return;
+      const tr = t();
+      const chosen = document.getElementById("finishDateInput").value.trim();
+      job.fechaFin = chosen;
+      if (chosen && !isJobDone(job)) {
+        job.estadoFinal = "listo";
+      }
+      saveState();
+      closeFinishDateModal();
+      renderAll();
+      showToast(tr.toastDateSaved(job.id));
+    }
+
+    function clearFinishDate() {
+      if (activeFinishDateJobId === null) return;
+      const job = state.jobs.find(x => x.id === activeFinishDateJobId);
+      if (!job) return;
+      const tr = t();
+      job.fechaFin = "";
+      if (job.fechaRef && /^\d{4}-\d{2}-\d{2}$/.test(job.fechaRef)) {
+        job.fechaRef = "";
+      }
+      saveState();
+      closeFinishDateModal();
+      renderAll();
+      showToast(tr.toastDateCleared(job.id));
     }
 
     function renderJobs() {
@@ -1095,14 +1348,23 @@
       const list = getFilteredJobs();
       document.getElementById("jobsTbody").innerHTML = list.map(j => {
         const isOC = String(j.ni).toLowerCase().includes("falta oc");
+        const done = isJobDone(j);
+        const execState = isJobExecuting(j);
+        const displayDate = formatDateShort(getDisplayDate(j));
         const rowClass = (isOC && state.settings.highlightOC !== false) ? 'class="flag-oc"' : "";
         const chkBtn = (field) => `<button class="chk ${j[field] ? "on" : ""}" onclick="toggleField(${j.id}, '${field}')">${j[field] ? "✓" : "·"}</button>`;
         const statusBadge = String(j.status).toLowerCase().includes("licit")
           ? `<span class="badge badge-warn">${esc(j.status)}</span>`
           : `<span class="badge">${esc(j.status)}</span>`;
-        const avanceBadge = String(j.estadoFinal).toLowerCase().includes("listo")
-          ? `<span class="badge badge-ok">${esc(j.estadoFinal)}${j.fechaRef ? " (" + esc(j.fechaRef) + ")" : ""}</span>`
-          : `<span>${esc(j.fechaRef || j.tipo || "-")}</span>`;
+
+        let avanceBadge = `<span>${esc(j.tipo || "-")}</span>`;
+        if (done) {
+          avanceBadge = `<span class="badge badge-ok">${esc(tr.doneBtn)}${displayDate ? " · " + esc(displayDate) : ""}</span>`;
+        } else if (execState) {
+          avanceBadge = `<span class="badge badge-exec">${esc(tr.execBtn)}</span>`;
+        } else if (displayDate) {
+          avanceBadge = `<span>${esc(displayDate)}</span>`;
+        }
 
         return `
           <tr ${rowClass}>
@@ -1124,8 +1386,13 @@
             <td>${avanceBadge}</td>
             <td>${esc(j.notas || "-")}</td>
             <td>
-              <button class="btn btn-light" style="padding:4px 8px;font-size:11px;" onclick="openJobModal(${j.id})">${esc(tr.editBtn)}</button>
-              <button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deleteJob(${j.id})">${esc(tr.delBtn)}</button>
+              <div class="state-group">
+                <button type="button" class="btn-exec ${execState ? "active" : ""}" onclick="setRowExecution(${j.id})" title="${esc(tr.execBtn)}">${esc(tr.execBtn)}</button>
+                <button type="button" class="btn-done ${done ? "active" : ""}" onclick="setRowFinished(${j.id})" title="${esc(tr.doneBtn)}">${esc(tr.doneBtn)}</button>
+                <button type="button" class="btn-date ${displayDate ? "has-date" : ""}" onclick="openFinishDateModal(${j.id})" title="${esc(tr.finishDateLabel)}">📅 ${esc(displayDate || tr.dateBtnLabel)}</button>
+                <button type="button" class="btn btn-light" style="padding:4px 8px;font-size:11px;" onclick="openJobModal(${j.id})">${esc(tr.editBtn)}</button>
+                <button type="button" class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deleteJob(${j.id})">${esc(tr.delBtn)}</button>
+              </div>
             </td>
           </tr>
         `;
@@ -1159,7 +1426,7 @@
         document.getElementById("f_tipo").value = j.tipo || "";
         document.getElementById("f_adic").value = j.adic || "";
         document.getElementById("f_status").value = j.status || "Contratada";
-        document.getElementById("f_fechaRef").value = j.fechaRef || "";
+        document.getElementById("f_fechaRef").value = getDisplayDate(j) || "";
         document.getElementById("f_estadoFinal").value = j.estadoFinal || "";
         document.getElementById("f_notas").value = j.notas || "";
         document.getElementById("f_limp").checked = Boolean(j.limp);
@@ -1180,6 +1447,8 @@
     function saveJob(e) {
       e.preventDefault();
       const editId = document.getElementById("editId").value;
+      const existing = editId ? state.jobs.find(x => x.id === Number(editId)) : null;
+      const fechaInput = document.getElementById("f_fechaRef").value.trim();
       const obj = {
         id: editId ? Number(editId) : (state.jobs.reduce((m, x) => Math.max(m, x.id), 0) + 1),
         ni: document.getElementById("f_ni").value.trim(),
@@ -1192,7 +1461,8 @@
         tipo: document.getElementById("f_tipo").value.trim(),
         adic: document.getElementById("f_adic").value.trim(),
         status: document.getElementById("f_status").value,
-        fechaRef: document.getElementById("f_fechaRef").value.trim(),
+        fechaRef: fechaInput,
+        fechaFin: fechaInput ? (/^\d{4}-\d{2}-\d{2}$/.test(fechaInput) ? fechaInput : (existing?.fechaFin || "")) : "",
         estadoFinal: document.getElementById("f_estadoFinal").value.trim(),
         notas: document.getElementById("f_notas").value.trim(),
         limp: document.getElementById("f_limp").checked,
@@ -1257,6 +1527,7 @@
     function handleBackdropClick(e, modalId) {
       if (e.target.id === modalId) {
         if (modalId === "jobModal") closeJobModal();
+        if (modalId === "finishDateModal") closeFinishDateModal();
         if (modalId === "promptModal") closePromptModal(null);
         if (modalId === "confirmModal") closeConfirmModal(false);
       }
@@ -1265,6 +1536,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeJobModal();
+        closeFinishDateModal();
         closePromptModal(null);
         closeConfirmModal(false);
       }
@@ -1446,7 +1718,11 @@
       const km = list.reduce((a, j) => a + parseKm(j.long), 0);
       const lines = [
         `*${tr.appTitle} (${list.length} | ${formatKm(km)})*`,
-        ...list.slice(0, 25).map(j => `• #${j.id} *${j.cliente}* (${j.locacion}) ${j.pulgada || ""} ${j.long || ""} [${j.status}]${j.estadoFinal ? " - " + j.estadoFinal : ""}`)
+        ...list.slice(0, 25).map(j => {
+          const stLabel = isJobDone(j) ? tr.doneBtn : (isJobExecuting(j) ? tr.execBtn : j.status);
+          const dt = formatDateShort(getDisplayDate(j));
+          return `• #${j.id} *${j.cliente}* (${j.locacion}) ${j.pulgada || ""} ${j.long || ""} [${stLabel}]${dt ? " (" + dt + ")" : ""}`;
+        })
       ];
       const text = lines.join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1469,13 +1745,13 @@
     }
 
     function exportCSV() {
-      const headers = ["ID","NI","Cliente","Locacion","Ducto","Tramo","Pulgada","Long","Tipo","Limp","Placas","Geo","MFL","TFI","Adic","Status","FechaRef","EstadoFinal","Notas"];
+      const headers = ["ID","NI","Cliente","Locacion","Ducto","Tramo","Pulgada","Long","Tipo","Limp","Placas","Geo","MFL","TFI","Adic","Status","FechaRef","EstadoFinal","FechaFin","Notas"];
       const csvRows = [
         headers.join(";"),
         ...state.jobs.map(j => [
           j.id, j.ni, j.cliente, j.locacion, j.ducto, j.tramo, j.pulgada, j.long, j.tipo,
           j.limp ? "x" : "", j.placas ? "x" : "", j.geo ? "x" : "", j.mfl ? "x" : "", j.tfi ? "x" : "",
-          j.adic, j.status, j.fechaRef, j.estadoFinal, j.notas
+          j.adic, j.status, j.fechaRef, j.estadoFinal, j.fechaFin || "", j.notas
         ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"))
       ];
       downloadFile("trabajos_inspeccion.csv", csvRows.join("\n"), "text/csv;charset=utf-8;");
@@ -1495,7 +1771,7 @@
           const parsed = JSON.parse(reader.result);
           if (Array.isArray(parsed.jobs) && Array.isArray(parsed.schedule)) {
             state = {
-              jobs: parsed.jobs,
+              jobs: parsed.jobs.map(j => Object.assign({ fechaFin: "" }, j)),
               schedule: sanitizeSchedule(parsed.schedule),
               crews: Array.isArray(parsed.crews) && parsed.crews.length
                 ? parsed.crews.map(c => ({ name: normalizeCrewName(c.name), color: c.color || "#0284c7" }))

@@ -3,1714 +3,1203 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control de Trabajos &amp; Inspecciones v1.9 · by Fran SaLou</title>
+  <title>Control de Trabajos & Inspecciones · by Fran SaLou</title>
   <style>
-    /* =====================================================================
-       1. VARIABLES DE TEMA (CSS PURO SIN DEPENDENCIAS EXTERNAS)
-       ===================================================================== */
     :root {
-      --bg-page: #f1f5f9;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-header: #0f172a;
-      --bg-header-soft: #1e293b;
-      --text-main: #0f172a;
-      --text-body: #334155;
-      --text-muted: #64748b;
-      --border-light: #e2e8f0;
-      --border-mid: #cbd5e1;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --accent-ink: #0f172a;
-      --accent-tab: #fbbf24;
-      --success: #059669;
-      --success-hover: #047857;
-      --danger: #dc2626;
-      --danger-hover: #b91c1c;
-      --danger-bg: #fee2e2;
-      --info: #0284c7;
-      --info-bg: #e0f2fe;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
-      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.28);
+      --primary: #0f172a;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok: #059669;
+      --warn: #dc2626;
+    }
+    [data-theme="emerald"] {
+      --primary: #064e3b;
+      --accent: #059669;
+      --accent-hover: #047857;
+    }
+    [data-theme="indigo"] {
+      --primary: #1e1b4b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+    }
+    [data-theme="amber"] {
+      --primary: #451a03;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
     }
 
-    :root[data-theme="emerald"] {
-      --bg-page: #ecfdf5;
-      --bg-header: #06281e;
-      --bg-header-soft: #0d3b2e;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-ink: #042219;
-      --accent-tab: #6ee7b7;
-    }
-
-    :root[data-theme="amber"] {
-      --bg-page: #fffbeb;
-      --bg-header: #291d06;
-      --bg-header-soft: #452f09;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --accent-ink: #1c1202;
-      --accent-tab: #fde68a;
-    }
-
-    :root[data-theme="indigo"] {
-      --bg-page: #eef2ff;
-      --bg-header: #1e1b4b;
-      --bg-header-soft: #312e81;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-ink: #ffffff;
-      --accent-tab: #c7d2fe;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-body);
-      line-height: 1.45;
-      min-height: 100vh;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      display: flex;
-      flex-direction: column;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
     }
 
-    /* =====================================================================
-       2. ENCABEZADO Y NAVEGACIÓN PRINCIPAL
-       ===================================================================== */
-    .app-header {
-      background-color: var(--bg-header);
-      color: #ffffff;
+    header {
+      background: var(--primary);
+      color: #fff;
       position: sticky;
       top: 0;
-      z-index: 40;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(0,0,0,.15);
     }
-
-    .header-top {
-      max-width: 1380px;
+    .header-inner {
+      max-width: 1360px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
-      background-color: var(--accent);
-      color: var(--accent-ink);
+      background: var(--accent);
+      color: #fff;
       font-weight: 800;
-      font-size: 15px;
-      padding: 8px 11px;
-      border-radius: var(--radius-md);
-      letter-spacing: 0.5px;
-      flex-shrink: 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 14px;
     }
+    .brand-title { font-size: 16px; font-weight: 700; }
+    .brand-sub { font-size: 11px; opacity: .78; }
 
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .version-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      background-color: rgba(255, 255, 255, 0.14);
-      color: var(--accent-tab);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-    }
-
-    .brand-author {
-      font-size: 11px;
-      font-weight: 600;
-      color: #cbd5e1;
-      background-color: rgba(255, 255, 255, 0.08);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .brand-subtitle {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: #cbd5e1;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, select, input, textarea {
       font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .btn {
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
       cursor: pointer;
-      touch-action: manipulation;
-      user-select: none;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      font-weight: 600;
     }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-dark {
-      background-color: var(--bg-header-soft);
-      color: #f1f5f9;
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-dark:hover {
-      background-color: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-    }
-
-    .btn-success {
-      background-color: var(--success);
-      color: #ffffff;
-    }
-
-    .btn-success:hover {
-      background-color: var(--success-hover);
-    }
-
+    .btn:hover { background: rgba(255,255,255,.2); }
     .btn-accent {
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
-
-    .btn-accent:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-primary {
-      background-color: var(--bg-header);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--bg-header-soft);
-    }
-
+    .btn-accent:hover { background: var(--accent-hover); }
     .btn-light {
-      background-color: #ffffff;
-      color: var(--text-body);
-      border-color: var(--border-mid);
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-
-    .btn-light:hover {
-      background-color: var(--bg-subtle);
-      color: var(--text-main);
-    }
-
+    .btn-light:hover { background: #f8fafc; }
     .btn-danger {
-      background-color: var(--danger);
-      color: #ffffff;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
     }
 
-    .btn-danger:hover {
-      background-color: var(--danger-hover);
-    }
-
-    .btn-sm {
-      padding: 5px 9px;
-      font-size: 11px;
-      border-radius: 7px;
-    }
-
-    .tabs-nav {
-      max-width: 1380px;
+    .tabs {
+      max-width: 1360px;
       margin: 0 auto;
       padding: 0 16px;
       display: flex;
-      gap: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 6px;
+      border-top: 1px solid rgba(255,255,255,.12);
       overflow-x: auto;
     }
-
     .tab-btn {
-      background: transparent;
+      background: none;
       border: none;
       border-bottom: 3px solid transparent;
-      padding: 11px 4px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: #94a3b8;
+      color: rgba(255,255,255,.7);
+      padding: 10px 14px;
       cursor: pointer;
-      touch-action: manipulation;
+      font-weight: 600;
       white-space: nowrap;
-      transition: color 0.15s ease, border-color 0.15s ease;
     }
-
-    .tab-btn:hover {
-      color: #ffffff;
-    }
-
     .tab-btn.active {
-      color: var(--accent-tab);
+      color: #fff;
       border-bottom-color: var(--accent);
-      font-weight: 700;
     }
 
-    /* =====================================================================
-       3. CONTENEDOR PRINCIPAL Y GRILLA DE 6 TARJETAS (2 COLUMNAS)
-       ===================================================================== */
-    .main-container {
-      max-width: 1380px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px 16px 24px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    .container {
+      max-width: 1360px;
+      margin: 18px auto 0;
+      padding: 0 16px;
     }
+    .panel { display: none; }
+    .panel.active { display: block; }
 
-    .kpi-grid {
+    /* Grilla de 2 columnas para los resúmenes */
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
-    .kpi-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--bg-header);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 156px;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
     }
-
-    .kpi-card-amber { border-left-color: var(--accent); }
-    .kpi-card-emerald { border-left-color: #10b981; }
-    .kpi-card-sky { border-left-color: #0284c7; }
-    .kpi-card-purple { border-left-color: #7c3aed; }
-    .kpi-card-rose { border-left-color: #e11d48; }
-
-    .kpi-top-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .kpi-label {
-      font-size: 12.5px;
+    .card-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
       font-weight: 700;
-      color: var(--text-muted);
+      margin-bottom: 6px;
     }
+    .kpi-big { font-size: 28px; font-weight: 800; color: var(--text); }
+    .kpi-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-    .kpi-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background-color: var(--bg-subtle);
-      color: var(--text-body);
-      border: 1px solid var(--border-light);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .kpi-value {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-top: 4px;
-      line-height: 1.15;
-    }
-
-    .kpi-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .kpi-meter {
-      width: 100%;
-      height: 6px;
-      background-color: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-
-    .kpi-meter-fill {
-      height: 100%;
-      background-color: var(--accent);
-      border-radius: 999px;
-      transition: width 0.2s ease;
-    }
-
-    .mini-chip-grid {
+    .tool-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-      margin-top: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
     }
-
-    .mini-stat-btn {
-      width: 100%;
+    .tool-pill {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 8px;
       text-align: left;
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 7px 9px;
       cursor: pointer;
-      touch-action: manipulation;
-      font-family: inherit;
-      color: var(--text-main);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-
-    .mini-stat-btn:hover {
-      border-color: var(--accent);
-      background-color: #ffffff;
-    }
-
-    .mini-stat-btn.is-active {
-      border-color: var(--text-main);
-      background-color: #fef3c7;
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
-    }
-
-    .mini-stat-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .mini-stat-val {
-      font-size: 13px;
-      font-weight: 800;
-      margin-top: 2px;
-      color: var(--text-main);
-    }
-
-    .mini-stat-static {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 7px 9px;
-    }
-
-    /* =====================================================================
-       4. PANELES, ALERTAS OPERATIVAS, FILTROS Y TABLA DE TRABAJOS
-       ===================================================================== */
-    .panel {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .panel-pad {
-      padding: 15px 16px;
-    }
+    .tool-pill strong { display: block; font-size: 13px; }
+    .tool-pill span { font-size: 11px; color: var(--muted); }
 
     .alerts-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .alerts-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 8px;
+      margin-bottom: 14px;
     }
-
     .alert-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
       border: 1px solid #fecaca;
-      background-color: #fff1f2;
-      color: #9f1239;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
+      background: #fef2f2;
+      color: #991b1b;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      touch-action: manipulation;
-      transition: all 0.14s ease;
     }
-
     .alert-chip.warn {
       border-color: #fde68a;
-      background-color: #fffbeb;
+      background: #fffbeb;
       color: #92400e;
     }
 
-    .alert-chip.info {
-      border-color: #bae6fd;
-      background-color: #f0f9ff;
-      color: #075985;
-    }
-
-    .alert-chip.is-active {
-      outline: 2px solid var(--text-main);
-      transform: translateY(-1px);
-    }
-
-    .filters-grid {
+    .filters {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 10px;
+      margin-bottom: 14px;
     }
-
-    .input-control, .select-control, .textarea-control {
+    .input, .select {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border-mid);
-      border-radius: var(--radius-sm);
-      background-color: #ffffff;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .textarea-control {
-      min-height: 70px;
-      resize: vertical;
-    }
-
-    .input-control:focus, .select-control:focus, .textarea-control:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
     }
 
     .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: auto;
     }
-
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
       text-align: left;
-    }
-
-    table.data-table thead th {
-      background-color: var(--bg-header);
-      color: #e2e8f0;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 10px 9px;
       white-space: nowrap;
     }
-
-    table.data-table tbody td {
-      padding: 9px;
-      border-bottom: 1px solid var(--border-light);
-      vertical-align: middle;
+    th {
+      background: #f8fafc;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
     }
+    .compact td, .compact th { padding: 5px 8px; font-size: 12px; }
+    .flag-oc { background: #fff1f2 !important; }
 
-    table.data-table tbody tr:hover {
-      background-color: var(--bg-subtle);
+    .chk {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      cursor: pointer;
+      font-weight: 700;
     }
-
-    table.data-table tbody tr.row-ready {
-      background-color: rgba(209, 250, 229, 0.32);
+    .chk.on {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
     }
-
-    table.data-table tbody tr.row-missing-oc {
-      background-color: rgba(254, 226, 226, 0.44);
-    }
-
-    body.compact-rows table.data-table thead th {
-      padding: 7px 7px;
-    }
-
-    body.compact-rows table.data-table tbody td {
-      padding: 5px 7px;
-      font-size: 11.5px;
-    }
-
-    .text-center { text-align: center; }
-    .text-right { text-align: right; }
-    .font-bold { font-weight: 700; }
-    .font-semibold { font-weight: 600; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .muted { color: var(--text-muted); }
-    .faint { color: #cbd5e1; }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
+      display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .badge-contract {
-      background-color: var(--info-bg);
-      color: #0369a1;
-    }
-
-    .badge-tender {
-      background-color: #fef3c7;
-      color: #92400e;
-    }
-
-    .badge-missing-oc {
-      background-color: var(--danger-bg);
-      color: #991b1b;
-      border-radius: 6px;
-    }
-
-    .badge-imu {
-      background-color: #e0e7ff;
-      color: #3730a3;
-      border-radius: 6px;
-    }
-
-    .tool-toggle {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background-color: #f1f5f9;
-      color: #94a3b8;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      touch-action: manipulation;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.12s ease;
-    }
-
-    .tool-toggle.active {
-      background-color: #d1fae5;
-      border-color: #6ee7b7;
-      color: #047857;
-    }
-
-    .seq-wrap {
-      min-width: 96px;
-    }
-
-    .seq-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--text-body);
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 3px;
-    }
-
-    .seq-track {
-      height: 5px;
-      background-color: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .seq-fill {
-      height: 100%;
-      background-color: var(--success);
-      border-radius: 999px;
-    }
-
-    .note-preview {
-      display: block;
-      max-width: 165px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .status-toggle-btn {
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background-color: #ffffff;
-      color: #475569;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
-      white-space: nowrap;
-    }
-
-    .status-toggle-btn.is-ready {
-      background-color: var(--success);
-      border-color: var(--success);
-      color: #ffffff;
-    }
-
-    .link-action {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      color: #475569;
-      cursor: pointer;
-      touch-action: manipulation;
-      padding: 2px 4px;
-    }
-
-    .link-action:hover {
-      color: #d97706;
-    }
-
-    .link-action.delete:hover {
-      color: #dc2626;
-    }
-
-    /* =====================================================================
-       5. CALENDARIO ANUAL (12 MESES), FILTROS Y CUADRILLAS
-       ===================================================================== */
-    .cal-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .cal-toolbar-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .month-jump-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .month-chip {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-mid);
-      background-color: #ffffff;
-      color: var(--text-body);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: all 0.12s ease;
-    }
-
-    .month-chip:hover {
-      border-color: var(--accent);
-      color: var(--text-main);
-    }
-
-    .month-chip.active {
-      background-color: var(--bg-header);
-      color: #ffffff;
-      border-color: var(--bg-header);
-    }
-
-    .crew-chips {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .crew-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 7px;
-      border: 1px solid transparent;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .crew-sky { background-color: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
-    .crew-amber { background-color: #fef3c7; color: #78350f; border-color: #fcd34d; }
-    .crew-emerald { background-color: #d1fae5; color: #064e3b; border-color: #6ee7b7; }
-    .crew-purple { background-color: #f3e8ff; color: #581c87; border-color: #d8b4fe; }
-    .crew-rose { background-color: #ffe4e6; color: #881337; border-color: #fda4af; }
-    .crew-indigo { background-color: #e0e7ff; color: #312e81; border-color: #a5b4fc; }
-    .crew-teal { background-color: #ccfbf1; color: #134e4a; border-color: #5eead4; }
-    .crew-slate { background-color: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
-
-    .gantt-scroll {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    .gantt-scroll::-webkit-scrollbar {
-      height: 10px;
-    }
-
-    .gantt-scroll::-webkit-scrollbar-track {
       background: #e2e8f0;
+      color: #1e293b;
     }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-err { background: #fee2e2; color: #991b1b; }
 
-    .gantt-scroll::-webkit-scrollbar-thumb {
-      background: #94a3b8;
-      border-radius: 5px;
-    }
-
-    table.gantt-table {
-      border-collapse: collapse;
-      width: max-content;
-      min-width: 100%;
-      font-size: 11px;
-    }
-
-    table.gantt-table th,
-    table.gantt-table td {
-      border-right: 1px solid #e2e8f0;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    table.gantt-table thead th.month-group-th {
-      background-color: var(--bg-header-soft);
-      color: var(--accent-tab);
-      border-right: 2px solid rgba(255, 255, 255, 0.22);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 6px 8px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    table.gantt-table thead th.day-th {
-      background-color: var(--bg-header);
-      color: #ffffff;
-      border-right-color: rgba(255, 255, 255, 0.12);
-      padding: 5px 3px;
-      min-width: 52px;
-      text-align: center;
-    }
-
-    table.gantt-table thead th.day-th.weekend-th {
-      background-color: #172554;
-      color: #bfdbfe;
-    }
-
-    table.gantt-table thead th.sticky-col {
-      min-width: 220px;
-      text-align: left;
-      padding: 10px 12px;
-      background-color: var(--bg-header);
-      left: 0;
-      position: sticky;
-      z-index: 20;
-      border-right: 2px solid rgba(255, 255, 255, 0.2);
-    }
-
-    table.gantt-table tbody td.sticky-col {
-      position: sticky;
-      left: 0;
-      z-index: 15;
-      background-color: #f8fafc;
-      border-right: 2px solid #cbd5e1;
-      min-width: 220px;
-      padding: 8px 10px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .sticky-cell-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .sticky-project-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .month-boundary {
-      border-left: 2px solid var(--accent) !important;
-    }
-
-    .gantt-day-cell {
-      padding: 5px 2px;
-      text-align: center;
-      cursor: pointer;
-      touch-action: manipulation;
-      background-color: #ffffff;
-      color: #cbd5e1;
-      font-weight: 600;
-      user-select: none;
-      transition: background-color 0.1s ease, opacity 0.12s ease;
-    }
-
-    .gantt-day-cell.weekend-cell {
-      background-color: #f8fafc;
-    }
-
-    .gantt-day-cell:hover {
-      background-color: #fef3c7;
-      color: #78350f;
-    }
-
-    .gantt-day-cell.assigned {
-      font-weight: 700;
-    }
-
-    .gantt-day-cell.dimmed {
-      opacity: 0.25;
-    }
-
-    .gantt-day-cell.highlighted {
-      box-shadow: inset 0 0 0 2px var(--text-main);
-    }
-
-    .gantt-day-cell.today-cell {
-      box-shadow: inset 0 -2px 0 var(--accent);
-    }
-
-    /* =====================================================================
-       6. PESTAÑA CONFIGURACIÓN Y PIE DE PÁGINA
-       ===================================================================== */
-    .summary-title {
-      margin: 0 0 12px;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .settings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .setting-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .setting-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .setting-desc {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .switch-label {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      cursor: pointer;
-      touch-action: manipulation;
-      flex-shrink: 0;
-    }
-
-    .switch-input {
-      position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .switch-slider {
-      width: 42px;
-      height: 24px;
-      background-color: #cbd5e1;
-      border-radius: 999px;
-      transition: background-color 0.2s ease;
-      position: relative;
-    }
-
-    .switch-slider::after {
-      content: "";
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      background-color: #ffffff;
-      top: 3px;
-      left: 3px;
-      transition: transform 0.2s ease;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
-    }
-
-    .switch-input:checked + .switch-slider {
-      background-color: var(--success);
-    }
-
-    .switch-input:checked + .switch-slider::after {
-      transform: translateX(18px);
-    }
-
-    .app-footer {
-      max-width: 1380px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 16px 22px;
+    .cal-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-muted);
+      gap: 10px;
+      margin-bottom: 12px;
     }
+    .cal-left, .cal-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .crew-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .crew-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 5;
+      border-right: 2px solid var(--border);
+      min-width: 180px;
+    }
+    th.sticky-col { background: #f8fafc; z-index: 6; }
+    .day-cell {
+      text-align: center !important;
+      min-width: 58px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .day-cell:hover { outline: 2px solid var(--accent); }
+    .weekend { background: #f8fafc; color: #64748b; }
 
-    /* =====================================================================
-       7. MODALES Y TOAST
-       ===================================================================== */
+    /* Modal */
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      background-color: rgba(15, 23, 42, 0.64);
-      display: none;
+      background: rgba(15, 23, 42, .55);
+      z-index: 50;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background-color: #ffffff;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 640px;
       width: 100%;
-      max-width: 700px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 20px;
+      border: 1px solid var(--border);
     }
-
-    .modal-box.modal-sm {
-      max-width: 420px;
-    }
-
-    .modal-box.modal-md {
-      max-width: 550px;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--border-light);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .modal-subtitle {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 22px;
-      line-height: 1;
-      color: #94a3b8;
-      cursor: pointer;
-      touch-action: manipulation;
-      padding: 0 4px;
-    }
-
-    .modal-close:hover {
-      color: var(--text-main);
-    }
-
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      font-size: 12px;
-    }
-
-    .form-span-2 {
-      grid-column: 1 / -1;
-    }
-
-    .field-label {
-      display: block;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 5px;
-    }
-
-    .checks-box {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .check-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      border-top: 1px solid var(--border-light);
-      padding-top: 14px;
-      margin-top: 16px;
-    }
-
-    .quick-crew-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .quick-crew-btn {
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      text-align: center;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-
-    .quick-crew-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .quick-crew-btn.selected {
-      box-shadow: 0 0 0 2px #0f172a;
-    }
-
-    .crew-admin-card {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .crew-admin-left {
-      display: flex;
-      align-items: center;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+      margin: 12px 0;
     }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+    .checks-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
+    .checks-row label { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; }
 
-    .crew-admin-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background-color: var(--bg-header);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: var(--radius-md);
-      padding: 11px 15px;
+    footer {
+      max-width: 1360px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+      text-align: center;
       font-size: 12px;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      z-index: 80;
-      opacity: 0;
-      transform: translateY(16px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .toast-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background-color: #34d399;
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 640px) {
-      .brand-title { font-size: 16px; }
-      .kpi-grid { grid-template-columns: 1fr; }
-      .kpi-value { font-size: 20px; }
-      .tabs-nav { gap: 14px; }
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-
-  <!-- =====================================================================
-       ENCABEZADO SUPERIOR Y NAVEGACIÓN PRINCIPAL
-       ===================================================================== -->
-  <header class="app-header">
-    <div class="header-top">
-      <div class="brand-group">
+  <header>
+    <div class="header-inner">
+      <div class="brand">
         <div class="brand-badge">ILI</div>
         <div>
-          <div class="brand-title-row">
-            <h1 id="brandTitleText" class="brand-title">Control de Trabajos &amp; Inspecciones</h1>
-            <span class="version-pill">v1.9</span>
-            <span class="brand-author">by Fran SaLou</span>
-          </div>
-          <p id="brandSubtitleText" class="brand-subtitle">Gestión de Ductos, Herramientas y Asignación de Cuadrillas</p>
+          <div class="brand-title" id="appTitle">Control de Trabajos & Inspecciones</div>
+          <div class="brand-sub" id="appSub">Gestión de Ductos, Herramientas y Cronograma Anual · by Fran SaLou</div>
         </div>
       </div>
-
-      <div class="header-actions">
-        <label id="btnLoadExcelLabel" class="btn btn-dark" title="Importar archivo JSON o CSV">
-          <span id="btnLoadExcelText">Importar Datos</span>
-          <input type="file" id="dataFileInput" accept=".json,.csv,.txt" style="display:none;" />
+      <div class="toolbar">
+        <button class="btn btn-accent" onclick="openJobModal()">+ Nuevo Trabajo</button>
+        <button class="btn" onclick="copyWhatsApp()">WhatsApp</button>
+        <button class="btn" onclick="exportCSV()">Exportar CSV</button>
+        <button class="btn" onclick="exportJSON()">Respaldo JSON</button>
+        <label class="btn" style="cursor:pointer;">
+          Importar JSON
+          <input type="file" id="jsonFileInput" accept=".json" style="display:none;" onchange="importJSON(event)" />
         </label>
-        <button type="button" id="btnCopyWhatsApp" class="btn btn-success">Copiar WhatsApp</button>
-        <button type="button" id="btnExportCsv" class="btn btn-dark">Exportar CSV</button>
-        <button type="button" id="btnNewJob" class="btn btn-accent">+ Nuevo Trabajo</button>
-        <button type="button" id="btnReset" class="btn btn-dark" title="Restaurar datos originales">Restaurar original</button>
       </div>
     </div>
-
-    <nav class="tabs-nav" aria-label="Secciones de la aplicación">
-      <button type="button" id="tab-trabajos" class="tab-btn active" onclick="switchTab('trabajos')">Trabajos (32/32)</button>
-      <button type="button" id="tab-calendario" class="tab-btn" onclick="switchTab('calendario')">Calendario</button>
-      <button type="button" id="tab-configuracion" class="tab-btn" onclick="switchTab('configuracion')">Configuración</button>
+    <nav class="tabs">
+      <button class="tab-btn active" id="tabBtn-jobs" onclick="switchTab('jobs')">Trabajos</button>
+      <button class="tab-btn" id="tabBtn-calendar" onclick="switchTab('calendar')">Calendario Anual</button>
+      <button class="tab-btn" id="tabBtn-crews" onclick="switchTab('crews')">Cuadrillas</button>
+      <button class="tab-btn" id="tabBtn-settings" onclick="switchTab('settings')">Configuración</button>
     </nav>
   </header>
 
-  <!-- =====================================================================
-       CONTENIDO PRINCIPAL
-       ===================================================================== -->
-  <main class="main-container">
+  <main class="container">
+    <!-- TAB 1: TRABAJOS -->
+    <section class="panel active" id="panel-jobs">
+      <div class="grid-2" id="summaryGrid"></div>
+      <div class="alerts-bar" id="alertsBar"></div>
 
-    <!-- PESTAÑA 1: TRABAJOS -->
-    <section id="view-trabajos" class="tab-view">
-      <!-- Grilla de 6 tarjetas en 2 columnas (2 arriba, 2 al medio, 2 abajo) -->
-      <div id="kpi-grid" class="kpi-grid" style="margin-bottom: 14px;"></div>
-
-      <!-- Alertas operativas / administrativas -->
-      <div id="alertsPanel" class="panel panel-pad" style="margin-bottom: 14px;">
-        <div class="alerts-bar">
-          <div id="alertsButtonsGroup" class="alerts-group"></div>
-          <button type="button" id="btnClearAlertsFilter" class="btn btn-light btn-sm" style="display:none;">Limpiar alerta</button>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="filters">
+          <input class="input" type="text" id="qSearch" placeholder="Buscar NI, cliente, tramo..." oninput="renderJobs()" />
+          <select class="select" id="fCliente" onchange="renderJobs()"><option value="">Todos los clientes</option></select>
+          <select class="select" id="fLocacion" onchange="renderJobs()"><option value="">Todas las locaciones</option></select>
+          <select class="select" id="fStatus" onchange="renderJobs()">
+            <option value="">Todos los estados</option>
+            <option value="contratada">Contratada / Contratado</option>
+            <option value="licitando">Licitando</option>
+            <option value="listo">Listo</option>
+          </select>
+          <select class="select" id="fTool" onchange="renderJobs()">
+            <option value="">Todas las herramientas</option>
+            <option value="limp">Limpieza</option>
+            <option value="placas">Placas</option>
+            <option value="geo">Geo</option>
+            <option value="mfl">MFL</option>
+            <option value="tfi">TFI</option>
+            <option value="imu">Adic. IMU</option>
+          </select>
         </div>
       </div>
 
-      <!-- Filtros de búsqueda -->
-      <div class="panel panel-pad" style="margin-bottom: 14px;">
-        <div class="filters-grid">
-          <input type="text" id="searchInput" class="input-control" placeholder="Buscar NI, cliente, tramo, ducto, nota..." />
-          <select id="filterCliente" class="select-control"></select>
-          <select id="filterLocacion" class="select-control"></select>
-          <select id="filterStatus" class="select-control"></select>
-          <select id="filterTool" class="select-control"></select>
-        </div>
+      <div class="table-wrap">
+        <table id="jobsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>NI</th>
+              <th>Cliente</th>
+              <th>Locación</th>
+              <th>Ducto</th>
+              <th>Tramo</th>
+              <th>Ø</th>
+              <th>Long.</th>
+              <th>Limp.</th>
+              <th>Placas</th>
+              <th>Geo</th>
+              <th>MFL</th>
+              <th>TFI</th>
+              <th>Adic.</th>
+              <th>Status</th>
+              <th>Avance</th>
+              <th>Notas</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="jobsTbody"></tbody>
+        </table>
       </div>
+    </section>
 
-      <!-- Tabla interactiva de trabajos -->
-      <div class="panel">
+    <!-- TAB 2: CALENDARIO ANUAL -->
+    <section class="panel" id="panel-calendar">
+      <div class="card">
+        <div class="cal-controls">
+          <div class="cal-left">
+            <label><strong>Año:</strong>
+              <select class="select" id="calYear" style="width:auto;display:inline-block;" onchange="renderCalendar()">
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+              </select>
+            </label>
+            <label><strong>Mes:</strong>
+              <select class="select" id="calMonth" style="width:auto;display:inline-block;" onchange="renderCalendar()">
+                <option value="ALL">Todo el año (12 meses)</option>
+                <option value="0">Enero</option>
+                <option value="1">Febrero</option>
+                <option value="2">Marzo</option>
+                <option value="3">Abril</option>
+                <option value="4">Mayo</option>
+                <option value="5">Junio</option>
+                <option value="6">Julio</option>
+                <option value="7">Agosto</option>
+                <option value="8">Septiembre</option>
+                <option value="9">Octubre</option>
+                <option value="10">Noviembre</option>
+                <option value="11">Diciembre</option>
+              </select>
+            </label>
+            <label><strong>Cuadrilla:</strong>
+              <select class="select" id="calCrewFilter" style="width:auto;display:inline-block;" onchange="renderCalendar()">
+                <option value="">Todas</option>
+              </select>
+            </label>
+          </div>
+          <div class="cal-right">
+            <button class="btn btn-light" onclick="addScheduleRow()">+ Agregar Fila / Proyecto</button>
+          </div>
+        </div>
+        <div class="crew-legend" id="crewLegend"></div>
         <div class="table-wrap">
-          <table class="data-table">
-            <thead id="jobsTableHead"></thead>
-            <tbody id="jobsTableBody"></tbody>
-          </table>
+          <table id="calendarTable"></table>
         </div>
       </div>
     </section>
 
-    <!-- PESTAÑA 2: CALENDARIO ANUAL (12 MESES) -->
-    <section id="view-calendario" class="tab-view" style="display:none;">
-      <div class="panel panel-pad cal-toolbar" style="margin-bottom: 14px;">
-        <div>
-          <h2 id="calTitleText" class="summary-title" style="margin:0;">Cronograma Anual de Inspecciones</h2>
-          <p id="calSubtitleText" class="brand-subtitle" style="color: var(--text-muted); margin-top:2px;">Todos los meses y días del año. Haz clic en una celda para asignar o cambiar la cuadrilla.</p>
+    <!-- TAB 3: CUADRILLAS -->
+    <section class="panel" id="panel-crews">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Crear nueva cuadrilla</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <input class="input" id="newCrewName" placeholder="Ej: FF - JG, FM - HS..." style="flex:1;min-width:160px;" />
+            <input type="color" id="newCrewColor" value="#0284c7" style="width:44px;height:38px;border:none;background:none;cursor:pointer;" />
+            <button class="btn btn-accent" onclick="createCrew()">Crear</button>
+          </div>
         </div>
-
-        <div class="cal-toolbar-right">
-          <select id="calYearSelect" class="select-control" style="width:auto; min-width:96px; padding:6px 10px; font-size:12px; font-weight:700;"></select>
-          <select id="calMonthSelect" class="select-control" style="width:auto; min-width:155px; padding:6px 10px; font-size:12px;"></select>
-          <button type="button" id="btnJumpToday" class="btn btn-light btn-sm">Ir a hoy</button>
-          <select id="crewFilterSelect" class="select-control" style="width:auto; min-width:170px; padding:6px 10px; font-size:12px;"></select>
-          <button type="button" id="btnManageCrews" class="btn btn-light btn-sm">Cuadrillas</button>
-          <button type="button" id="btnNewCrew" class="btn btn-accent btn-sm">+ Nueva Cuadrilla</button>
-          <button type="button" id="btnAddCalRow" class="btn btn-primary btn-sm">+ Fila Proyecto</button>
-        </div>
-      </div>
-
-      <div class="panel panel-pad" style="margin-bottom: 14px;">
-        <div id="monthQuickJumpBar" class="month-jump-bar" style="margin-bottom: 10px;"></div>
-        <div id="crewChipsBar" class="crew-chips"></div>
-      </div>
-
-      <div class="panel">
-        <div id="ganttScrollContainer" class="gantt-scroll">
-          <table id="calendarTable" class="gantt-table"></table>
+        <div class="card">
+          <div class="card-title">Cuadrillas activas y días asignados</div>
+          <div id="crewListBox" style="margin-top:8px;display:flex;flex-direction:column;gap:8px;"></div>
         </div>
       </div>
     </section>
 
-    <!-- PESTAÑA 3: CONFIGURACIÓN -->
-    <section id="view-configuracion" class="tab-view" style="display:none;">
-      <div class="settings-grid">
-        <div class="panel panel-pad">
-          <h2 id="settingsAppearanceTitle" class="summary-title">Idioma y Tema</h2>
-
-          <div class="setting-row">
-            <div>
-              <div id="settingLangLabel" class="setting-title">Idioma</div>
-              <div id="settingLangDesc" class="setting-desc">Cambia las etiquetas de la interfaz (ES / EN / PT).</div>
+    <!-- TAB 4: CONFIGURACIÓN -->
+    <section class="panel" id="panel-settings">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Idioma y Tema</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Idioma</label>
+              <select class="select" id="cfgLang" onchange="updateSetting('lang', this.value)">
+                <option value="es">Español</option>
+                <option value="en">English</option>
+                <option value="pt">Português</option>
+              </select>
             </div>
-            <select id="settingLangSelect" class="select-control" style="max-width: 175px;">
-              <option value="es">Español</option>
-              <option value="en">English</option>
-              <option value="pt">Português</option>
-            </select>
+            <div class="field">
+              <label>Tema de color</label>
+              <select class="select" id="cfgTheme" onchange="updateSetting('theme', this.value)">
+                <option value="slate">Slate / Ámbar</option>
+                <option value="emerald">Esmeralda</option>
+                <option value="indigo">Índigo</option>
+                <option value="amber">Naranja Operativo</option>
+              </select>
+            </div>
           </div>
-
-          <div class="setting-row">
-            <div>
-              <div id="settingThemeLabel" class="setting-title">Tema de color</div>
-              <div id="settingThemeDesc" class="setting-desc">Aplica la paleta seleccionada mediante variables CSS.</div>
-            </div>
-            <select id="settingThemeSelect" class="select-control" style="max-width: 175px;">
-              <option value="slate">Slate</option>
-              <option value="emerald">Esmeralda</option>
-              <option value="amber">Ámbar</option>
-              <option value="indigo">Índigo</option>
-            </select>
+          <div class="checks-row">
+            <label><input type="checkbox" id="cfgCompact" onchange="updateSetting('compact', this.checked)" /> Filas compactas</label>
+            <label><input type="checkbox" id="cfgHighlightOC" onchange="updateSetting('highlightOC', this.checked)" /> Resaltar alerta Falta OC</label>
           </div>
         </div>
 
-        <div class="panel panel-pad">
-          <h2 id="settingsPrefsTitle" class="summary-title">Visualización y Respaldo</h2>
-
-          <div class="setting-row">
-            <div>
-              <div id="settingKpiLabel" class="setting-title">Mostrar grilla de resumen (2 columnas)</div>
-              <div id="settingKpiDesc" class="setting-desc">Muestra las 6 tarjetas en 2 columnas en Trabajos.</div>
-            </div>
-            <label class="switch-label">
-              <input type="checkbox" id="settingShowKpis" class="switch-input" checked />
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-
-          <div class="setting-row">
-            <div>
-              <div id="settingCompactLabel" class="setting-title">Filas compactas en tabla</div>
-              <div id="settingCompactDesc" class="setting-desc">Reduce la altura de las filas para ver más registros.</div>
-            </div>
-            <label class="switch-label">
-              <input type="checkbox" id="settingCompactRows" class="switch-input" />
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-
-          <div class="setting-row">
-            <div>
-              <div id="settingAlertOcLabel" class="setting-title">Resaltar "Falta OC" y alertas</div>
-              <div id="settingAlertOcDesc" class="setting-desc">Resalta filas sin OC y muestra la barra de alertas operativas.</div>
-            </div>
-            <label class="switch-label">
-              <input type="checkbox" id="settingHighlightMissingOc" class="switch-input" checked />
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-
-          <div class="setting-row">
-            <div>
-              <div id="settingBackupLabel" class="setting-title">Respaldo JSON y Restaurar Original</div>
-              <div id="settingBackupDesc" class="setting-desc">Exporta o importa un respaldo JSON o restaura los 32 trabajos originales.</div>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button type="button" id="btnBackupJson" class="btn btn-light btn-sm">Backup JSON</button>
-              <label class="btn btn-light btn-sm" style="cursor:pointer;">
-                <span>Importar JSON</span>
-                <input type="file" id="importJsonBackupInput" accept=".json,application/json" style="display:none;" />
-              </label>
-              <button type="button" id="btnRestoreOriginalSettings" class="btn btn-danger btn-sm">Restaurar original</button>
-            </div>
+        <div class="card">
+          <div class="card-title">Datos y Restauración</div>
+          <p class="kpi-note" style="margin-bottom:12px;">
+            Los cambios se guardan automáticamente en este navegador. Podés restaurar los datos originales de la planilla en cualquier momento.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-danger" onclick="restoreOriginalData()">Restaurar datos originales</button>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- PIE DE PÁGINA -->
-  <footer class="app-footer">
-    <span>Control de Trabajos &amp; Inspecciones · v1.9</span>
-    <span>by Fran SaLou</span>
-  </footer>
-
-  <!-- =====================================================================
-       MODAL 1: CREAR / EDITAR TRABAJO (INCLUYE NOTAS DE CAMPO)
-       ===================================================================== -->
-  <div id="jobModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="jobModalTitle">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h3 id="jobModalTitle" class="modal-title">Nuevo Trabajo</h3>
-          <p class="modal-subtitle">Datos del ducto, secuencia de herramientas, estado y notas de campo.</p>
-        </div>
-        <button type="button" id="closeJobModalBtn" class="modal-close" aria-label="Cerrar">&times;</button>
-      </div>
-
-      <form id="jobForm">
-        <input type="hidden" id="jobId" />
+  <!-- MODAL TRABAJO -->
+  <div class="modal-backdrop" id="jobModal">
+    <div class="modal">
+      <h3 id="modalTitle">Trabajo</h3>
+      <form id="jobForm" onsubmit="saveJob(event)">
+        <input type="hidden" id="editId" />
         <div class="form-grid">
-          <div>
-            <label class="field-label" for="f_ni">NI / OC</label>
-            <input type="text" id="f_ni" class="input-control" placeholder="Ej: 5089 o Falta OC" />
-          </div>
-          <div>
-            <label class="field-label" for="f_cliente">Cliente *</label>
-            <input type="text" id="f_cliente" class="input-control" required />
-          </div>
-          <div>
-            <label class="field-label" for="f_locacion">Locación *</label>
-            <input type="text" id="f_locacion" class="input-control" required />
-          </div>
-          <div>
-            <label class="field-label" for="f_ducto">Ducto</label>
-            <input type="text" id="f_ducto" class="input-control" placeholder="Gasoducto / Oleoducto" />
-          </div>
-          <div class="form-span-2">
-            <label class="field-label" for="f_tramo">Tramo</label>
-            <input type="text" id="f_tramo" class="input-control" />
-          </div>
-          <div>
-            <label class="field-label" for="f_pulgada">Pulgada (Ø)</label>
-            <input type="text" id="f_pulgada" class="input-control" placeholder='Ej: 12" o ?' />
-          </div>
-          <div>
-            <label class="field-label" for="f_long">Longitud</label>
-            <input type="text" id="f_long" class="input-control" placeholder="Ej: 42 km" />
-          </div>
-          <div>
-            <label class="field-label" for="f_status">Status</label>
-            <select id="f_status" class="select-control">
+          <div class="field"><label>NI</label><input class="input" id="f_ni" /></div>
+          <div class="field"><label>Cliente *</label><input class="input" id="f_cliente" required /></div>
+          <div class="field"><label>Locación *</label><input class="input" id="f_locacion" required /></div>
+          <div class="field"><label>Ducto</label><input class="input" id="f_ducto" /></div>
+          <div class="field"><label>Tramo</label><input class="input" id="f_tramo" /></div>
+          <div class="field"><label>Pulgada (Ø)</label><input class="input" id="f_pulgada" /></div>
+          <div class="field"><label>Longitud</label><input class="input" id="f_long" /></div>
+          <div class="field"><label>Adicional</label><input class="input" id="f_adic" /></div>
+          <div class="field">
+            <label>Status</label>
+            <select class="select" id="f_status">
               <option value="Contratada">Contratada</option>
               <option value="contratado">contratado</option>
               <option value="Licitando">Licitando</option>
             </select>
           </div>
-
-          <div class="form-span-2 checks-box">
-            <span class="font-bold" style="font-size: 12px;">Secuencia de Herramientas:</span>
-            <label class="check-label"><input type="checkbox" id="f_limp" /> Limp.</label>
-            <label class="check-label"><input type="checkbox" id="f_placas" /> Placas</label>
-            <label class="check-label"><input type="checkbox" id="f_geo" /> Geo</label>
-            <label class="check-label"><input type="checkbox" id="f_mfl" /> MFL</label>
-            <label class="check-label"><input type="checkbox" id="f_tfi" /> TFI</label>
-          </div>
-
-          <div>
-            <label class="field-label" for="f_adic">Adic. (IMU, etc.)</label>
-            <input type="text" id="f_adic" class="input-control" />
-          </div>
-          <div>
-            <label class="field-label" for="f_tipo">Tipo</label>
-            <input type="text" id="f_tipo" class="input-control" placeholder="Ej: Obra" />
-          </div>
-          <div>
-            <label class="field-label" for="f_fechaRef">Fecha Ref.</label>
-            <input type="text" id="f_fechaRef" class="input-control" placeholder="Ej: 20/02" />
-          </div>
-          <div>
-            <label class="field-label" for="f_estadoFinal">Estado Final</label>
-            <input type="text" id="f_estadoFinal" class="input-control" placeholder="Ej: listo" />
-          </div>
-          <div class="form-span-2">
-            <label class="field-label" for="f_notes">Notas de campo / Novedades</label>
-            <textarea id="f_notes" class="textarea-control" placeholder="Trampas, permisos, válvulas, coordinación de cuadrilla..."></textarea>
-          </div>
+          <div class="field"><label>Fecha / Ref.</label><input class="input" id="f_fechaRef" /></div>
+          <div class="field"><label>Estado final</label><input class="input" id="f_estadoFinal" /></div>
+          <div class="field"><label>Notas de campo</label><input class="input" id="f_notas" /></div>
         </div>
-
-        <div class="modal-footer">
-          <button type="button" id="cancelJobModalBtn" class="btn btn-light">Cancelar</button>
+        <div class="checks-row">
+          <label><input type="checkbox" id="f_limp" /> Limp.</label>
+          <label><input type="checkbox" id="f_placas" /> Placas</label>
+          <label><input type="checkbox" id="f_geo" /> Geo</label>
+          <label><input type="checkbox" id="f_mfl" /> MFL</label>
+          <label><input type="checkbox" id="f_tfi" /> TFI</label>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+          <button type="button" class="btn btn-light" onclick="closeJobModal()">Cancelar</button>
           <button type="submit" class="btn btn-accent">Guardar</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 2: PICKER RÁPIDO DE CUADRILLA EN CELDA DE CALENDARIO
-       ===================================================================== -->
-  <div id="calCellModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
-    <div class="modal-box modal-sm">
-      <div class="modal-header">
-        <div>
-          <h3 id="calModalTitle" class="modal-title">Proyecto</h3>
-          <p id="calModalSub" class="modal-subtitle">Fecha</p>
-        </div>
-        <button type="button" id="closeCalModalBtn" class="modal-close" aria-label="Cerrar">&times;</button>
-      </div>
+  <footer>Control de Trabajos & Inspecciones · by Fran SaLou</footer>
 
-      <div style="font-size: 12px;">
-        <div class="field-label">Elegir cuadrilla:</div>
-        <div id="calQuickCrewButtons" class="quick-crew-grid"></div>
-
-        <div style="margin-top: 14px;">
-          <label class="field-label" for="calCustomInput">Texto libre o nota:</label>
-          <div style="display: flex; gap: 8px;">
-            <input type="text" id="calCustomInput" class="input-control" placeholder="Ej: FF - JG" />
-            <button type="button" id="applyCalCustomBtn" class="btn btn-primary">Aplicar</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL 3: ADMINISTRAR CUADRILLAS (CREAR Y BORRAR)
-       ===================================================================== -->
-  <div id="crewManagerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="crewManagerTitle">
-    <div class="modal-box modal-md">
-      <div class="modal-header">
-        <div>
-          <h3 id="crewManagerTitle" class="modal-title">Cuadrillas</h3>
-          <p class="modal-subtitle">Crea cuadrillas o bórralas (eligiendo si conservar o limpiar sus celdas).</p>
-        </div>
-        <button type="button" id="closeCrewManagerBtn" class="modal-close" aria-label="Cerrar">&times;</button>
-      </div>
-
-      <form id="newCrewForm" class="checks-box" style="display:block; margin-bottom: 16px;">
-        <div class="font-bold" style="font-size: 12px; margin-bottom: 10px;">Nueva Cuadrilla</div>
-        <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
-          <div>
-            <label class="field-label" for="newCrewCode">Nombre / Código *</label>
-            <input type="text" id="newCrewCode" class="input-control" maxlength="20" required placeholder="Ej: EQ-03 o JG - BC" />
-          </div>
-          <div>
-            <label class="field-label" for="newCrewColor">Color</label>
-            <select id="newCrewColor" class="select-control"></select>
-          </div>
-        </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px;">
-          <div style="display:flex; align-items:center; gap:6px; font-size:12px;">
-            <span class="muted">Vista:</span>
-            <span id="newCrewPreview" class="crew-pill crew-sky">NUEVA</span>
-          </div>
-          <button type="submit" class="btn btn-accent">+ Crear Cuadrilla</button>
-        </div>
-      </form>
-
-      <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; margin-bottom:8px;">
-        <span class="font-bold">Cuadrillas Activas</span>
-        <span id="crewCountBadge" class="muted"></span>
-      </div>
-      <div id="crewListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
-
-      <div class="modal-footer">
-        <button type="button" id="doneCrewManagerBtn" class="btn btn-primary">Listo</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL 4: NOMBRE DE FILA DE PROYECTO
-       ===================================================================== -->
-  <div id="promptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle">
-    <div class="modal-box modal-sm">
-      <div class="modal-header">
-        <h3 id="promptModalTitle" class="modal-title">Fila de Proyecto</h3>
-        <button type="button" id="closePromptModalBtn" class="modal-close" aria-label="Cerrar">&times;</button>
-      </div>
-      <div>
-        <label class="field-label" for="promptModalInput">Nombre del proyecto / ducto</label>
-        <input type="text" id="promptModalInput" class="input-control" placeholder='Ej: Gasoducto Sur 24"' />
-      </div>
-      <div class="modal-footer">
-        <button type="button" id="cancelPromptModalBtn" class="btn btn-light">Cancelar</button>
-        <button type="button" id="confirmPromptModalBtn" class="btn btn-accent">Guardar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL 5: CONFIRMACIÓN PERSONALIZADA
-       ===================================================================== -->
-  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
-    <div class="modal-box modal-sm">
-      <div class="modal-header">
-        <h3 id="confirmModalTitle" class="modal-title">Confirmar</h3>
-        <button type="button" id="closeConfirmModalBtn" class="modal-close" aria-label="Cerrar">&times;</button>
-      </div>
-      <p id="confirmModalMessage" style="margin: 0; font-size: 13px; color: var(--text-body);"></p>
-      <div class="modal-footer">
-        <button type="button" id="cancelConfirmModalBtn" class="btn btn-light">Cancelar</button>
-        <button type="button" id="acceptConfirmModalBtn" class="btn btn-danger">Confirmar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    <span class="toast-dot"></span>
-    <span id="toastMessage">Listo</span>
-  </div>
-
-  <!-- =====================================================================
-       SCRIPT PRINCIPAL (100% VANILLA JS, RESILIENTE Y SIN DEPENDENCIAS)
-       ===================================================================== -->
   <script>
-    // -----------------------------------------------------------------------
-    // 1. DATOS COMPLETOS DE "Trabajos 2026 Inspección.xlsx" (32 TRABAJOS)
-    // -----------------------------------------------------------------------
     const INITIAL_JOBS = [
-      { id: 1, ni: "5018", cliente: "ERAMET", locacion: "Puna", ducto: "Tramo 3", tramo: "Pocitos - Fenix", pulgada: '6"', long: "134 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 2, ni: "4995", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Los Bastos - U.Lact", pulgada: '6"', long: "15 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "IMU", tipo: "", fechaRef: "20/02", status: "Contratada", estadoFinal: "listo", notes: "Completado con IMU" },
-      { id: 3, ni: "4795", cliente: "V. Contreras", locacion: "Neuquén", ducto: "Oleoducto", tramo: "BEC - TP AM", pulgada: '12"', long: "42 km", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "", tipo: "Obra", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "Trabajo de obra" },
-      { id: 4, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "Confirmar diámetro" },
-      { id: 5, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "Confirmar diámetro" },
-      { id: 6, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "Confirmar diámetro" },
-      { id: 7, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "Confirmar diámetro" },
-      { id: 8, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "Confirmar diámetro" },
-      { id: 9, ni: "5132", cliente: "Central Puerto", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "TGN - Central Puerto", pulgada: '12"', long: "15 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 10, ni: "5035", cliente: "TSM", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "", pulgada: '18"', long: "16 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 11, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: '14"', long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 12, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: '14"', long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 13, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: '14"', long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 14, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: '14"', long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 15, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: '14"', long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 16, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: '14"', long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 17, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: '14"', long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 18, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: '14"', long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "IMU", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 19, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: '24"', long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 20, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: '24"', long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 21, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: '24"', long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 22, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: '24"', long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 23, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: '30"', long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 24, ni: "Falta OC", cliente: "Litoral Gas", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "", pulgada: '16"', long: "18 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "Solicitar emisión de OC" },
-      { id: 25, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "SCH - Tratayen", pulgada: '18"', long: "75 km", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 26, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "BM - PM87", pulgada: '16"', long: "24 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 27, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ELM - ADLA", pulgada: '12"', long: "67 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 28, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ELM - ADLA", pulgada: '18"', long: "28 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 29, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ADLA - BM", pulgada: '12"', long: "56 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Contratada", estadoFinal: "", notes: "" },
-      { id: 30, ni: "", cliente: "TECHINT", locacion: "Rio Negro", ducto: "Obre", tramo: "PK 406 - PK 437", pulgada: '30"', long: "30 km", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "", tipo: "", fechaRef: "24/02", status: "contratado", estadoFinal: "listo", notes: "Listo 24/02" },
-      { id: 31, ni: "", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: '8"', long: "5 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Licitando", estadoFinal: "", notes: "En licitación" },
-      { id: 32, ni: "", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Oleoducto", tramo: "", pulgada: '3"', long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", fechaRef: "", status: "Licitando", estadoFinal:
+      { id: 1, ni: "5018", cliente: "ERAMET", locacion: "Puna", ducto: "Tramo 3", tramo: "Pocitos – Fenix", pulgada: "6”", long: "134 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 2, ni: "4995", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Los Bastos – U.Lact", pulgada: "6”", long: "15 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "20/02", estadoFinal: "listo", notas: "" },
+      { id: 3, ni: "4795", cliente: "V. Contreras", locacion: "Neuquén", ducto: "Oleoducto", tramo: "BEC – TP AM", pulgada: "12”", long: "42 km", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "", tipo: "Obra", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 4, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 5, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 6, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 7, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 8, ni: "4161", cliente: "CGC", locacion: "R. Gallegos", ducto: "", tramo: "", pulgada: "?", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 9, ni: "5132", cliente: "Central Puerto", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "TGN – Central Puerto", pulgada: "12”", long: "15 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 10, ni: "5035", cliente: "TSM", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "", pulgada: "18”", long: "16 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 11, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 12, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 13, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 14, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 15, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 16, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 17, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Duplicar", pulgada: "14”", long: "", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 18, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "14”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 19, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 20, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 21, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 22, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "24”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 23, ni: "5089", cliente: "Oldelval", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "30”", long: "", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 24, ni: "Falta OC", cliente: "Litoral Gas", locacion: "Sta Fe", ducto: "Gasoducto", tramo: "", pulgada: "16”", long: "18 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 25, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "SCH – Tratayen", pulgada: "18”", long: "75 km", limp: true, placas: true, geo: true, mfl: false, tfi: true, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 26, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "BM – PM87", pulgada: "16”", long: "24 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 27, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ELM – ADLA", pulgada: "12”", long: "67 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 28, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ELM – ADLA", pulgada: "18”", long: "28 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 29, ni: "5138", cliente: "Pampa", locacion: "Neuquén", ducto: "Gasoducto", tramo: "ADLA – BM", pulgada: "12”", long: "56 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 30, ni: "", cliente: "TECHINT", locacion: "Rio Negro", ducto: "Obre", tramo: "PK 406 - PK 437", pulgada: '30"', long: "30 km", limp: false, placas: false, geo: true, mfl: false, tfi: false, adic: "", tipo: "", status: "contratado", fechaRef: "24/02", estadoFinal: "listo", notas: "" },
+      { id: 31, ni: "", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Gasoducto", tramo: "", pulgada: "8”", long: "5 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Licitando", fechaRef: "", estadoFinal: "", notas: "" },
+      { id: 32, ni: "", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Oleoducto", tramo: "", pulgada: "3”", long: "", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Licitando", fechaRef: "", estadoFinal: "", notas: "" }
+    ];
+
+    const INITIAL_CREWS = [
+      { name: "FF -JG", color: "#0284c7" },
+      { name: "FM-HS", color: "#d97706" },
+      { name: "FM -BC", color: "#059669" },
+      { name: "HS - FF", color: "#7c3aed" },
+      { name: "HS", color: "#9333ea" }
+    ];
+
+    function buildInitialSchedule() {
+      const rows = [
+        { proyecto: "Eramine", days: {} },
+        { proyecto: "Tecpetrol 6”", days: {} },
+        { proyecto: "Techint – Sacde 30”", days: {} },
+        { proyecto: "TCP 12”", days: {} },
+        { proyecto: "Pampa 18”", days: {} },
+        { proyecto: "Pampa 12”", days: {} },
+        { proyecto: "Litoral 16”", days: {} },
+        { proyecto: "TSM 18”", days: {} }
+      ];
+      for (let d = 14; d <= 28; d++) {
+        const dt = `2026-02-${String(d).padStart(2, "0")}`;
+        rows[0].days[dt] = "FF -JG";
+      }
+      for (let d = 14; d <= 20; d++) {
+        rows[1].days[`2026-02-${String(d).padStart(2, "0")}`] = "FM-HS";
+      }
+      for (let d = 21; d <= 28; d++) {
+        rows[2].days[`2026-02-${String(d).padStart(2, "0")}`] = "FM-HS";
+      }
+      for (let d = 1; d <= 8; d++) {
+        const dt = `2026-03-${String(d).padStart(2, "0")}`;
+        rows[3].days[dt] = d === 1 ? "HS - FF" : "HS";
+      }
+      for (let d = 1; d <= 14; d++) {
+        rows[4].days[`2026-03-${String(d).padStart(2, "0")}`] = "FM -BC";
+      }
+      for (let d = 15; d <= 20; d++) {
+        const dt = `2026-03-${String(d).padStart(2, "0")}`;
+        rows[6].days[dt] = d === 15 ? "HS – FF" : "HS";
+      }
+      return rows;
+    }
+
+    const STORAGE_KEY = "fsl_control_inspecciones_v2";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        jobs: JSON.parse(JSON.stringify(INITIAL_JOBS)),
+        schedule: buildInitialSchedule(),
+        crews: JSON.parse(JSON.stringify(INITIAL_CREWS)),
+        settings: { lang: "es", theme: "slate", compact: false, highlightOC: true }
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function applySettings() {
+      document.documentElement.setAttribute("data-theme", state.settings.theme || "slate");
+      document.getElementById("cfgLang").value = state.settings.lang || "es";
+      document.getElementById("cfgTheme").value = state.settings.theme || "slate";
+      document.getElementById("cfgCompact").checked = Boolean(state.settings.compact);
+      document.getElementById("cfgHighlightOC").checked = state.settings.highlightOC !== false;
+      document.getElementById("jobsTable").classList.toggle("compact", Boolean(state.settings.compact));
+    }
+
+    function updateSetting(key, val) {
+      state.settings[key] = val;
+      saveState();
+      applySettings();
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      ["jobs", "calendar", "crews", "settings"].forEach(t => {
+        document.getElementById("tabBtn-" + t).classList.toggle("active", t === tab);
+        document.getElementById("panel-" + t).classList.toggle("active", t === tab);
+      });
+    }
+
+    function parseKm(longStr) {
+      const m = String(longStr || "").match(/[\d.]+/);
+      return m ? parseFloat(m[0]) : 0;
+    }
+
+    function populateFilters() {
+      const clientes = [...new Set(state.jobs.map(j => j.cliente).filter(Boolean))].sort();
+      const locaciones = [...new Set(state.jobs.map(j => j.locacion).filter(Boolean))].sort();
+      const selC = document.getElementById("fCliente");
+      const curC = selC.value;
+      selC.innerHTML = `<option value="">Todos los clientes (${clientes.length})</option>` +
+        clientes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      selC.value = curC;
+
+      const selL = document.getElementById("fLocacion");
+      const curL = selL.value;
+      selL.innerHTML = `<option value="">Todas las locaciones (${locaciones.length})</option>` +
+        locaciones.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
+      selL.value = curL;
+    }
+
+    function renderSummaryGrid() {
+      const total = state.jobs.length;
+      const kmTotal = state.jobs.reduce((acc, j) => acc + parseKm(j.long), 0);
+      const contratados = state.jobs.filter(j => String(j.status).toLowerCase().includes("contrat")).length;
+      const licitando = state.jobs.filter(j => String(j.status).toLowerCase().includes("licit")).length;
+      const listos = state.jobs.filter(j => String(j.estadoFinal).toLowerCase().includes("listo")).length;
+
+      const cLimp = state.jobs.filter(j => j.limp).length;
+      const cPlacas = state.jobs.filter(j => j.placas).length;
+      const cGeo = state.jobs.filter(j => j.geo).length;
+      const cMfl = state.jobs.filter(j => j.mfl).length;
+      const cTfi = state.jobs.filter(j => j.tfi).length;
+      const cImu = state.jobs.filter(j => String(j.adic).toUpperCase().includes("IMU")).length;
+
+      document.getElementById("summaryGrid").innerHTML = `
+        <div class="card">
+          <div class="card-title">Total de Trabajos</div>
+          <div class="kpi-big">${total}</div>
+          <div class="kpi-note">${contratados} contratados · ${licitando} licitando</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Longitud Informada</div>
+          <div class="kpi-big">${kmTotal} km</div>
+          <div class="kpi-note">${listos} trabajos marcados como "listo"</div>
+        </div>
+        <div class="card" style="grid-column: span 2;">
+          <div class="card-title">Herramientas y Servicios a Utilizar</div>
+          <div class="tool-grid">
+            <button class="tool-pill" onclick="quickFilterTool('limp')"><strong>Limpieza</strong><span>${cLimp} de ${total} trabajos</span></button>
+            <button class="tool-pill" onclick="quickFilterTool('placas')"><strong>Placas</strong><span>${cPlacas} de ${total} trabajos</span></button>
+            <button class="tool-pill" onclick="quickFilterTool('geo')"><strong>Geo</strong><span>${cGeo} de ${total} trabajos</span></button>
+            <button class="tool-pill" onclick="quickFilterTool('mfl')"><strong>MFL</strong><span>${cMfl} de ${total} trabajos</span></button>
+            <button class="tool-pill" onclick="quickFilterTool('tfi')"><strong>TFI</strong><span>${cTfi} de ${total} trabajos</span></button>
+            <button class="tool-pill" onclick="quickFilterTool('imu')"><strong>Adic. IMU</strong><span>${cImu} de ${total} trabajos</span></button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Estado Operativo</div>
+          <div class="kpi-big">${listos} / ${total}</div>
+          <div class="kpi-note">Con avance "listo" registrado</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Licitaciones Activas</div>
+          <div class="kpi-big">${licitando}</div>
+          <div class="kpi-note">Pendientes de adjudicación</div>
+        </div>
+      `;
+    }
+
+    function quickFilterTool(tool) {
+      const sel = document.getElementById("fTool");
+      sel.value = sel.value === tool ? "" : tool;
+      renderJobs();
+    }
+
+    function renderAlerts() {
+      const faltaOC = state.jobs.filter(j => String(j.ni).toLowerCase().includes("falta oc")).length;
+      const sinNI = state.jobs.filter(j => !String(j.ni || "").trim()).length;
+      const diamDuda = state.jobs.filter(j => String(j.pulgada || "").trim() === "?").length;
+
+      let html = "";
+      if (faltaOC) html += `<button class="alert-chip" onclick="filterByAlert('oc')">Falta OC: ${faltaOC}</button>`;
+      if (sinNI) html += `<button class="alert-chip warn" onclick="filterByAlert('sin_ni')">Sin NI: ${sinNI}</button>`;
+      if (diamDuda) html += `<button class="alert-chip warn" onclick="filterByAlert('diam')">Diámetro "?": ${diamDuda}</button>`;
+      document.getElementById("alertsBar").innerHTML = html;
+    }
+
+    let alertMode = "";
+    function filterByAlert(mode) {
+      alertMode = alertMode === mode ? "" : mode;
+      renderJobs();
+    }
+
+    function getFilteredJobs() {
+      const q = document.getElementById("qSearch").value.trim().toLowerCase();
+      const cli = document.getElementById("fCliente").value;
+      const loc = document.getElementById("fLocacion").value;
+      const sta = document.getElementById("fStatus").value;
+      const tool = document.getElementById("fTool").value;
+
+      return state.jobs.filter(j => {
+        if (cli && j.cliente !== cli) return false;
+        if (loc && j.locacion !== loc) return false;
+        if (sta === "contratada" && !String(j.status).toLowerCase().includes("contrat")) return false;
+        if (sta === "licitando" && !String(j.status).toLowerCase().includes("licit")) return false;
+        if (sta === "listo" && !String(j.estadoFinal).toLowerCase().includes("listo")) return false;
+
+        if (tool === "imu" && !String(j.adic).toUpperCase().includes("IMU")) return false;
+        if (["limp", "placas", "geo", "mfl", "tfi"].includes(tool) && !j[tool]) return false;
+
+        if (alertMode === "oc" && !String(j.ni).toLowerCase().includes("falta oc")) return false;
+        if (alertMode === "sin_ni" && String(j.ni || "").trim() !== "") return false;
+        if (alertMode === "diam" && String(j.pulgada || "").trim() !== "?") return false;
+
+        if (q) {
+          const blob = `${j.ni} ${j.cliente} ${j.locacion} ${j.ducto} ${j.tramo} ${j.pulgada} ${j.notas}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderJobs() {
+      const list = getFilteredJobs();
+      const tbody = document.getElementById("jobsTbody");
+      tbody.innerHTML = list.map(j => {
+        const isOC = String(j.ni).toLowerCase().includes("falta oc");
+        const rowClass = (isOC && state.settings.highlightOC !== false) ? 'class="flag-oc"' : "";
+        const chkBtn = (field) => `<button class="chk ${j[field] ? "on" : ""}" onclick="toggleField(${j.id}, '${field}')">${j[field] ? "✓" : "·"}</button>`;
+        const statusBadge = String(j.status).toLowerCase().includes("licit")
+          ? `<span class="badge badge-warn">${esc(j.status)}</span>`
+          : `<span class="badge">${esc(j.status)}</span>`;
+        const avanceBadge = String(j.estadoFinal).toLowerCase().includes("listo")
+          ? `<span class="badge badge-ok">listo${j.fechaRef ? " (" + esc(j.fechaRef) + ")" : ""}</span>`
+          : `<span>${esc(j.fechaRef || j.tipo || "-")}</span>`;
+
+        return `
+          <tr ${rowClass}>
+            <td>${j.id}</td>
+            <td>${isOC ? `<span class="badge badge-err">Falta OC</span>` : esc(j.ni || "-")}</td>
+            <td><strong>${esc(j.cliente)}</strong></td>
+            <td>${esc(j.locacion)}</td>
+            <td>${esc(j.ducto || "-")}</td>
+            <td>${esc(j.tramo || "-")}</td>
+            <td>${esc(j.pulgada || "-")}</td>
+            <td>${esc(j.long || "-")}</td>
+            <td>${chkBtn("limp")}</td>
+            <td>${chkBtn("placas")}</td>
+            <td>${chkBtn("geo")}</td>
+            <td>${chkBtn("mfl")}</td>
+            <td>${chkBtn("tfi")}</td>
+            <td>${esc(j.adic || "-")}</td>
+            <td>${statusBadge}</td>
+            <td>${avanceBadge}</td>
+            <td>${esc(j.notas || "-")}</td>
+            <td>
+              <button class="btn btn-light" style="padding:4px 8px;font-size:11px;" onclick="openJobModal(${j.id})">Editar</button>
+              <button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deleteJob(${j.id})">Borrar</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function toggleField(id, field) {
+      const job = state.jobs.find(x => x.id === id);
+      if (!job) return;
+      job[field] = !job[field];
+      saveState();
+      renderAll();
+    }
+
+    function openJobModal(id = null) {
+      document.getElementById("jobForm").reset();
+      document.getElementById("editId").value = "";
+      if (id !== null) {
+        const j = state.jobs.find(x => x.id === id);
+        if (!j) return;
+        document.getElementById("modalTitle").textContent = `Editar Trabajo #${j.id}`;
+        document.getElementById("editId").value = j.id;
+        document.getElementById("f_ni").value = j.ni || "";
+        document.getElementById("f_cliente").value = j.cliente || "";
+        document.getElementById("f_locacion").value = j.locacion || "";
+        document.getElementById("f_ducto").value = j.ducto || "";
+        document.getElementById("f_tramo").value = j.tramo || "";
+        document.getElementById("f_pulgada").value = j.pulgada || "";
+        document.getElementById("f_long").value = j.long || "";
+        document.getElementById("f_adic").value = j.adic || "";
+        document.getElementById("f_status").value = j.status || "Contratada";
+        document.getElementById("f_fechaRef").value = j.fechaRef || "";
+        document.getElementById("f_estadoFinal").value = j.estadoFinal || "";
+        document.getElementById("f_notas").value = j.notas || "";
+        document.getElementById("f_limp").checked = Boolean(j.limp);
+        document.getElementById("f_placas").checked = Boolean(j.placas);
+        document.getElementById("f_geo").checked = Boolean(j.geo);
+        document.getElementById("f_mfl").checked = Boolean(j.mfl);
+        document.getElementById("f_tfi").checked = Boolean(j.tfi);
+      } else {
+        document.getElementById("modalTitle").textContent = "Nuevo Trabajo";
+      }
+      document.getElementById("jobModal").classList.add("open");
+    }
+
+    function closeJobModal() {
+      document.getElementById("jobModal").classList.remove("open");
+    }
+
+    function saveJob(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editId").value;
+      const obj = {
+        id: editId ? Number(editId) : (state.jobs.reduce((m, x) => Math.max(m, x.id), 0) + 1),
+        ni: document.getElementById("f_ni").value.trim(),
+        cliente: document.getElementById("f_cliente").value.trim(),
+        locacion: document.getElementById("f_locacion").value.trim(),
+        ducto: document.getElementById("f_ducto").value.trim(),
+        tramo: document.getElementById("f_tramo").value.trim(),
+        pulgada: document.getElementById("f_pulgada").value.trim(),
+        long: document.getElementById("f_long").value.trim(),
+        adic: document.getElementById("f_adic").value.trim(),
+        status: document.getElementById("f_status").value,
+        fechaRef: document.getElementById("f_fechaRef").value.trim(),
+        estadoFinal: document.getElementById("f_estadoFinal").value.trim(),
+        notas: document.getElementById("f_notas").value.trim(),
+        limp: document.getElementById("f_limp").checked,
+        placas: document.getElementById("f_placas").checked,
+        geo: document.getElementById("f_geo").checked,
+        mfl: document.getElementById("f_mfl").checked,
+        tfi: document.getElementById("f_tfi").checked,
+        tipo: ""
+      };
+      if (editId) {
+        const idx = state.jobs.findIndex(x => x.id === Number(editId));
+        if (idx >= 0) state.jobs[idx] = obj;
+      } else {
+        state.jobs.push(obj);
+      }
+      saveState();
+      closeJobModal();
+      renderAll();
+    }
+
+    function deleteJob(id) {
+      if (!confirm("¿Eliminar este trabajo?")) return;
+      state.jobs = state.jobs.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function getYearDates(year, monthFilter) {
+      const y = Number(year);
+      const dates = [];
+      const startM = monthFilter === "ALL" ? 0 : Number(monthFilter);
+      const endM = monthFilter === "ALL" ? 11 : Number(monthFilter);
+      for (let m = startM; m <= endM; m++) {
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(y, m, d);
+          const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          dates.push({ iso, month: m, day: d, dow: dt.getDay() });
+        }
+      }
+      return dates;
+    }
+
+    function getCrewColor(crewName) {
+      const found = state.crews.find(c => c.name.toLowerCase() === String(crewName || "").trim().toLowerCase());
+      return found ? found.color : "#475569";
+    }
+
+    function renderCalendar() {
+      const year = document.getElementById("calYear").value;
+      const monthFilter = document.getElementById("calMonth").value;
+      const crewFilter = document.getElementById("calCrewFilter").value;
+      const dates = getYearDates(year, monthFilter);
+      const monthNames = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+
+      let thead = `<tr><th class="sticky-col">Proyecto / Ducto</th>` +
+        dates.map(dt => `<th class="${(dt.dow === 0 || dt.dow === 6) ? "weekend" : ""}">${monthNames[dt.month]}<br/>${dt.day}</th>`).join("") +
+        `</tr>`;
+
+      let tbody = state.schedule.map((row, rIdx) => {
+        const cells = dates.map(dt => {
+          const val = row.days[dt.iso] || "";
+          const matchFilter = !crewFilter || val === crewFilter;
+          const style = val && matchFilter
+            ? `background:${getCrewColor(val)};color:#fff;`
+            : (val && crewFilter ? `opacity:.25;` : "");
+          return `<td class="day-cell ${(dt.dow === 0 || dt.dow === 6) ? "weekend" : ""}" style="${style}" onclick="editCalendarCell(${rIdx}, '${dt.iso}')">${esc(val || "·")}</td>`;
+        }).join("");
+
+        return `<tr>
+          <td class="sticky-col">
+            <strong>${esc(row.proyecto)}</strong>
+            <button class="btn btn-light" style="padding:2px 6px;font-size:10px;margin-left:6px;" onclick="renameScheduleRow(${rIdx})">✎</button>
+          </td>
+          ${cells}
+        </tr>`;
+      }).join("");
+
+      document.getElementById("calendarTable").innerHTML = `<thead>${thead}</thead><tbody>${tbody}</tbody>`;
+    }
+
+    function editCalendarCell(rIdx, iso) {
+      const current = state.schedule[rIdx].days[iso] || "";
+      const names = state.crews.map(c => c.name).join(", ");
+      const next = prompt(`Cuadrilla para ${state.schedule[rIdx].proyecto} (${iso})\nDisponibles: ${names}\nDejá vacío para limpiar:`, current);
+      if (next === null) return;
+      const clean = next.trim();
+      if (!clean) {
+        delete state.schedule[rIdx].days[iso];
+      } else {
+        state.schedule[rIdx].days[iso] = clean;
+        if (!state.crews.some(c => c.name.toLowerCase() === clean.toLowerCase())) {
+          state.crews.push({ name: clean, color: "#0ea5e9" });
+        }
+      }
+      saveState();
+      renderAll();
+    }
+
+    function addScheduleRow() {
+      const name = prompt("Nombre del proyecto o tramo en el calendario:");
+      if (!name || !name.trim()) return;
+      state.schedule.push({ proyecto: name.trim(), days: {} });
+      saveState();
+      renderCalendar();
+    }
+
+    function renameScheduleRow(rIdx) {
+      const next = prompt("Nuevo nombre para la fila:", state.schedule[rIdx].proyecto);
+      if (!next || !next.trim()) return;
+      state.schedule[rIdx].proyecto = next.trim();
+      saveState();
+      renderCalendar();
+    }
+
+    function renderCrews() {
+      const counts = {};
+      state.schedule.forEach(row => {
+        Object.values(row.days || {}).forEach(val => {
+          if (val) counts[val] = (counts[val] || 0) + 1;
+        });
+      });
+
+      const sel = document.getElementById("calCrewFilter");
+      const cur = sel.value;
+      sel.innerHTML = `<option value="">Todas</option>` +
+        state.crews.map(c => `<option value="${esc(c.name)}">${esc(c.name)} (${counts[c.name] || 0}d)</option>`).join("");
+      sel.value = cur;
+
+      document.getElementById("crewLegend").innerHTML = state.crews.map(c =>
+        `<span class="crew-tag" style="background:${c.color};">${esc(c.name)} · ${counts[c.name] || 0}d</span>`
+      ).join("");
+
+      document.getElementById("crewListBox").innerHTML = state.crews.map((c, idx) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:8px;">
+          <span class="crew-tag" style="background:${c.color};">${esc(c.name)}</span>
+          <span style="font-size:12px;color:var(--muted);">${counts[c.name] || 0} días asignados</span>
+          <button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deleteCrew(${idx})">Borrar</button>
+        </div>
+      `).join("");
+    }
+
+    function createCrew() {
+      const name = document.getElementById("newCrewName").value.trim();
+      const color = document.getElementById("newCrewColor").value;
+      if (!name) return;
+      if (!state.crews.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+        state.crews.push({ name, color });
+        saveState();
+        document.getElementById("newCrewName").value = "";
+        renderAll();
+      }
+    }
+
+    function deleteCrew(idx) {
+      const crew = state.crews[idx];
+      if (!crew) return;
+      if (!confirm(`¿Borrar la cuadrilla "${crew.name}"?`)) return;
+      state.crews.splice(idx, 1);
+      saveState();
+      renderAll();
+    }
+
+    function copyWhatsApp() {
+      const list = getFilteredJobs();
+      const km = list.reduce((a, j) => a + parseKm(j.long), 0);
+      const lines = [
+        `*Resumen de Trabajos (${list.length} | ${km} km)*`,
+        ...list.slice(0, 25).map(j => `• #${j.id} *${j.cliente}* (${j.locacion}) ${j.pulgada || ""} ${j.long || ""} [${j.status}]${j.estadoFinal ? " - " + j.estadoFinal : ""}`)
+      ];
+      const text = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert("Resumen copiado al portapapeles.")).catch(() => prompt("Copiá el resumen:", text));
+      } else {
+        prompt("Copiá el resumen:", text);
+      }
+    }
+
+    function exportCSV() {
+      const headers = ["ID","NI","Cliente","Locacion","Ducto","Tramo","Pulgada","Long","Limp","Placas","Geo","MFL","TFI","Adic","Status","FechaRef","EstadoFinal","Notas"];
+      const csvRows = [
+        headers.join(";"),
+        ...state.jobs.map(j => [
+          j.id, j.ni, j.cliente, j.locacion, j.ducto, j.tramo, j.pulgada, j.long,
+          j.limp ? "x" : "", j.placas ? "x" : "", j.geo ? "x" : "", j.mfl ? "x" : "", j.tfi ? "x" : "",
+          j.adic, j.status, j.fechaRef, j.estadoFinal, j.notas
+        ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"))
+      ];
+      downloadFile("trabajos_inspeccion.csv", csvRows.join("\n"), "text/csv;charset=utf-8;");
+    }
+
+    function exportJSON() {
+      downloadFile("respaldo_inspecciones.json", JSON.stringify(state, null, 2), "application/json");
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.jobs) && Array.isArray(parsed.schedule)) {
+            state = {
+              jobs: parsed.jobs,
+              schedule: parsed.schedule,
+              crews: Array.isArray(parsed.crews) ? parsed.crews : INITIAL_CREWS,
+              settings: parsed.settings || state.settings
+            };
+            saveState();
+            applySettings();
+            renderAll();
+            alert("Respaldo importado.");
+          }
+        } catch (err) {
+          alert("Archivo JSON inválido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function restoreOriginalData() {
+      if (!confirm("¿Restaurar todos los datos originales de la planilla?")) return;
+      state = {
+        jobs: JSON.parse(JSON.stringify(INITIAL_JOBS)),
+        schedule: buildInitialSchedule(),
+        crews: JSON.parse(JSON.stringify(INITIAL_CREWS)),
+        settings: { lang: "es", theme: "slate", compact: false, highlightOC: true }
+      };
+      saveState();
+      applySettings();
+      renderAll();
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      populateFilters();
+      renderSummaryGrid();
+      renderAlerts();
+      renderJobs();
+      renderCrews();
+      renderCalendar();
+    }
+
+    applySettings();
+    renderAll();
+  </script>
+</body>
+</html>

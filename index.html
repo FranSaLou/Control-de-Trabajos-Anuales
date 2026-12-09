@@ -6,10 +6,12 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ILI Control" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>Control de Trabajos & Inspecciones · by Fran SaLou</title>
+  <title>Control de Trabajos &amp; Inspecciones · by Fran SaLou</title>
   <style>
     :root {
       --primary: #0f172a;
@@ -28,18 +30,18 @@
     [data-theme="amber"] { --primary: #451a03; --accent: #ea580c; --accent-hover: #c2410c; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; padding-bottom: 48px; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; padding-bottom: 56px; }
 
     header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
     .header-inner { max-width: 1360px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge { background: var(--accent); color: #fff; font-weight: 800; padding: 6px 10px; border-radius: 8px; font-size: 14px; }
     .brand-title { font-size: 16px; font-weight: 700; }
-    .brand-sub { font-size: 11px; opacity: .78; }
+    .brand-sub { font-size: 11px; opacity: .82; }
 
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     button, select, input, textarea { font-family: inherit; font-size: 13px; }
-    .btn { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.1); color: #fff; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .btn { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.1); color: #fff; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
     .btn:hover { background: rgba(255,255,255,.2); }
     .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-accent:hover { background: var(--accent-hover); }
@@ -48,9 +50,10 @@
     .btn-light { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-light:hover { background: #f8fafc; }
     .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .btn-danger:hover { background: #fecaca; }
 
     .tabs { max-width: 1360px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; border-top: 1px solid rgba(255,255,255,.12); overflow-x: auto; }
-    .tab-btn { background: none; border: none; border-bottom: 3px solid transparent; color: rgba(255,255,255,.7); padding: 10px 14px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+    .tab-btn { background: none; border: none; border-bottom: 3px solid transparent; color: rgba(255,255,255,.72); padding: 10px 14px; cursor: pointer; font-weight: 600; white-space: nowrap; }
     .tab-btn.active { color: #fff; border-bottom-color: var(--accent); }
 
     .container { max-width: 1360px; margin: 18px auto 0; padding: 0 16px; }
@@ -66,15 +69,18 @@
     .kpi-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
     .tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-    .tool-pill { border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; padding: 8px; text-align: left; cursor: pointer; }
+    @media (max-width: 520px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .tool-pill { border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; padding: 8px; text-align: left; cursor: pointer; color: var(--text); }
+    .tool-pill.active-filter { border-color: var(--accent); background: #fffbeb; }
     .tool-pill strong { display: block; font-size: 13px; }
     .tool-pill span { font-size: 11px; color: var(--muted); }
 
     .alerts-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .alert-chip { border: 1px solid #fecaca; background: #fef2f2; color: #991b1b; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .alert-chip.warn { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+    .alert-chip.selected { outline: 2px solid var(--accent); }
 
-    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
     .input, .select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); }
 
     .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: auto; }
@@ -84,7 +90,7 @@
     .compact td, .compact th { padding: 5px 8px; font-size: 12px; }
     .flag-oc { background: #fff1f2 !important; }
 
-    .chk { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: #f1f5f9; cursor: pointer; font-weight: 700; }
+    .chk { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: #f1f5f9; cursor: pointer; font-weight: 700; color: #475569; }
     .chk.on { background: #dcfce7; border-color: #86efac; color: #166534; }
 
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e2e8f0; color: #1e293b; }
@@ -96,20 +102,23 @@
     .cal-left, .cal-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .crew-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .crew-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; }
-    .sticky-col { position: sticky; left: 0; background: #fff; z-index: 5; border-right: 2px solid var(--border); min-width: 180px; }
+    .sticky-col { position: sticky; left: 0; background: #fff; z-index: 5; border-right: 2px solid var(--border); min-width: 190px; }
     th.sticky-col { background: #f8fafc; z-index: 6; }
-    .day-cell { text-align: center !important; min-width: 58px; cursor: pointer; font-size: 11px; font-weight: 700; }
+    .day-cell { text-align: center !important; min-width: 60px; cursor: pointer; font-size: 11px; font-weight: 700; }
     .day-cell:hover { outline: 2px solid var(--accent); }
     .weekend { background: #f8fafc; color: #64748b; }
 
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, .55); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, .55); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 14px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; border: 1px solid var(--border); }
+    .modal { background: #fff; border-radius: 14px; max-width: 660px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,.22); }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
     @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
     .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
     .checks-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
     .checks-row label { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; }
+
+    .toast-wrap { position: fixed; bottom: 18px; right: 18px; z-index: 90; display: flex; flex-direction: column; gap: 8px; max-width: calc(100vw - 36px); }
+    .toast { background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 20px rgba(0,0,0,.25); border-left: 4px solid var(--accent); }
 
     footer { max-width: 1360px; margin: 28px auto 0; padding: 0 16px; text-align: center; font-size: 12px; color: var(--muted); }
   </style>
@@ -120,18 +129,18 @@
       <div class="brand">
         <div class="brand-badge">ILI</div>
         <div>
-          <div class="brand-title" id="appTitle">Control de Trabajos & Inspecciones</div>
+          <div class="brand-title" id="appTitle">Control de Trabajos &amp; Inspecciones</div>
           <div class="brand-sub" id="appSub">Gestión de Ductos, Herramientas y Cronograma Anual · by Fran SaLou</div>
         </div>
       </div>
       <div class="toolbar">
         <button class="btn btn-install" id="btnInstall" style="display:none;" onclick="installApp()">Instalar App</button>
-        <button class="btn btn-accent" onclick="openJobModal()">+ Nuevo Trabajo</button>
-        <button class="btn" onclick="copyWhatsApp()">WhatsApp</button>
-        <button class="btn" onclick="exportCSV()">Exportar CSV</button>
-        <button class="btn" onclick="exportJSON()">Respaldo JSON</button>
-        <label class="btn" style="cursor:pointer;">
-          Importar JSON
+        <button class="btn btn-accent" id="btnNewJob" onclick="openJobModal()">+ Nuevo Trabajo</button>
+        <button class="btn" id="btnWhatsApp" onclick="copyWhatsApp()">WhatsApp</button>
+        <button class="btn" id="btnCSV" onclick="exportCSV()">Exportar CSV</button>
+        <button class="btn" id="btnJSON" onclick="exportJSON()">Respaldo JSON</button>
+        <label class="btn" id="btnImportLabel" style="cursor:pointer;">
+          <span id="btnImportText">Importar JSON</span>
           <input type="file" id="jsonFileInput" accept=".json" style="display:none;" onchange="importJSON(event)" />
         </label>
       </div>
@@ -173,11 +182,7 @@
       <div class="table-wrap">
         <table id="jobsTable">
           <thead>
-            <tr>
-              <th>#</th><th>NI</th><th>Cliente</th><th>Locación</th><th>Ducto</th><th>Tramo</th>
-              <th>Ø</th><th>Long.</th><th>Limp.</th><th>Placas</th><th>Geo</th><th>MFL</th><th>TFI</th>
-              <th>Adic.</th><th>Status</th><th>Avance</th><th>Notas</th><th>Acciones</th>
-            </tr>
+            <tr id="jobsTheadRow"></tr>
           </thead>
           <tbody id="jobsTbody"></tbody>
         </table>
@@ -188,7 +193,7 @@
       <div class="card">
         <div class="cal-controls">
           <div class="cal-left">
-            <label><strong>Año:</strong>
+            <label><strong id="lblYear">Año:</strong>
               <select class="select" id="calYear" style="width:auto;display:inline-block;" onchange="renderCalendar()">
                 <option value="2025">2025</option>
                 <option value="2026" selected>2026</option>
@@ -196,23 +201,17 @@
                 <option value="2028">2028</option>
               </select>
             </label>
-            <label><strong>Mes:</strong>
-              <select class="select" id="calMonth" style="width:auto;display:inline-block;" onchange="renderCalendar()">
-                <option value="ALL">Todo el año (12 meses)</option>
-                <option value="0">Enero</option><option value="1">Febrero</option><option value="2">Marzo</option>
-                <option value="3">Abril</option><option value="4">Mayo</option><option value="5">Junio</option>
-                <option value="6">Julio</option><option value="7">Agosto</option><option value="8">Septiembre</option>
-                <option value="9">Octubre</option><option value="10">Noviembre</option><option value="11">Diciembre</option>
-              </select>
+            <label><strong id="lblMonth">Mes:</strong>
+              <select class="select" id="calMonth" style="width:auto;display:inline-block;" onchange="renderCalendar()"></select>
             </label>
-            <label><strong>Cuadrilla:</strong>
+            <label><strong id="lblCrew">Cuadrilla:</strong>
               <select class="select" id="calCrewFilter" style="width:auto;display:inline-block;" onchange="renderCalendar()">
                 <option value="">Todas</option>
               </select>
             </label>
           </div>
           <div class="cal-right">
-            <button class="btn btn-light" onclick="addScheduleRow()">+ Agregar Fila / Proyecto</button>
+            <button class="btn btn-light" id="btnAddScheduleRow" onclick="addScheduleRow()">+ Agregar Fila / Proyecto</button>
           </div>
         </div>
         <div class="crew-legend" id="crewLegend"></div>
@@ -223,15 +222,15 @@
     <section class="panel" id="panel-crews">
       <div class="grid-2">
         <div class="card">
-          <div class="card-title">Crear nueva cuadrilla</div>
+          <div class="card-title" id="lblCreateCrew">Crear nueva cuadrilla</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
             <input class="input" id="newCrewName" placeholder="Ej: FF - JG, FM - HS..." style="flex:1;min-width:160px;" />
             <input type="color" id="newCrewColor" value="#0284c7" style="width:44px;height:38px;border:none;background:none;cursor:pointer;" />
-            <button class="btn btn-accent" onclick="createCrew()">Crear</button>
+            <button class="btn btn-accent" id="btnCreateCrew" onclick="createCrew()">Crear</button>
           </div>
         </div>
         <div class="card">
-          <div class="card-title">Cuadrillas activas y días asignados</div>
+          <div class="card-title" id="lblActiveCrews">Cuadrillas activas y días asignados</div>
           <div id="crewListBox" style="margin-top:8px;display:flex;flex-direction:column;gap:8px;"></div>
         </div>
       </div>
@@ -240,10 +239,10 @@
     <section class="panel" id="panel-settings">
       <div class="grid-2">
         <div class="card">
-          <div class="card-title">Idioma y Tema</div>
+          <div class="card-title" id="lblLangTheme">Idioma y Tema</div>
           <div class="form-grid">
             <div class="field">
-              <label>Idioma</label>
+              <label id="lblLang">Idioma</label>
               <select class="select" id="cfgLang" onchange="updateSetting('lang', this.value)">
                 <option value="es">Español</option>
                 <option value="en">English</option>
@@ -251,7 +250,7 @@
               </select>
             </div>
             <div class="field">
-              <label>Tema de color</label>
+              <label id="lblTheme">Tema de color</label>
               <select class="select" id="cfgTheme" onchange="updateSetting('theme', this.value)">
                 <option value="slate">Slate / Ámbar</option>
                 <option value="emerald">Esmeralda</option>
@@ -261,49 +260,54 @@
             </div>
           </div>
           <div class="checks-row">
-            <label><input type="checkbox" id="cfgCompact" onchange="updateSetting('compact', this.checked)" /> Filas compactas</label>
-            <label><input type="checkbox" id="cfgHighlightOC" onchange="updateSetting('highlightOC', this.checked)" /> Resaltar alerta Falta OC</label>
+            <label><input type="checkbox" id="cfgCompact" onchange="updateSetting('compact', this.checked)" /> <span id="lblCompact">Filas compactas</span></label>
+            <label><input type="checkbox" id="cfgHighlightOC" onchange="updateSetting('highlightOC', this.checked)" /> <span id="lblHighlightOC">Resaltar alerta Falta OC</span></label>
           </div>
         </div>
         <div class="card">
-          <div class="card-title">Instalación y Respaldo</div>
+          <div class="card-title" id="lblInstallBackup">Instalación y Respaldo</div>
           <p class="kpi-note" id="installStatusNote" style="margin-bottom:12px;">
             Publicá los archivos en GitHub Pages (HTTPS) o servidor local (HTTP) para habilitar la instalación nativa en PC y celular.
           </p>
+          <div id="iosInstallGuide" class="kpi-note" style="display:none;margin-bottom:12px;padding:10px;border-radius:8px;background:#f8fafc;border:1px solid var(--border);">
+            <strong>iPhone / iPad (Safari):</strong> Tocá <em>Compartir</em> (cuadro con flecha) y luego <em>Agregar a inicio</em> para instalar la app.
+          </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-install" id="btnInstallSettings" style="display:none;" onclick="installApp()">Instalar App ahora</button>
-            <button class="btn btn-danger" onclick="restoreOriginalData()">Restaurar datos originales</button>
+            <button class="btn btn-danger" id="btnRestore" onclick="restoreOriginalData()">Restaurar datos originales</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="modal-backdrop" id="jobModal">
-    <div class="modal">
+  <!-- Modal Trabajo -->
+  <div class="modal-backdrop" id="jobModal" onclick="handleBackdropClick(event, 'jobModal')">
+    <div class="modal" onclick="event.stopPropagation()">
       <h3 id="modalTitle">Trabajo</h3>
       <form id="jobForm" onsubmit="saveJob(event)">
         <input type="hidden" id="editId" />
         <div class="form-grid">
-          <div class="field"><label>NI</label><input class="input" id="f_ni" /></div>
-          <div class="field"><label>Cliente *</label><input class="input" id="f_cliente" required /></div>
-          <div class="field"><label>Locación *</label><input class="input" id="f_locacion" required /></div>
-          <div class="field"><label>Ducto</label><input class="input" id="f_ducto" /></div>
-          <div class="field"><label>Tramo</label><input class="input" id="f_tramo" /></div>
-          <div class="field"><label>Pulgada (Ø)</label><input class="input" id="f_pulgada" /></div>
-          <div class="field"><label>Longitud</label><input class="input" id="f_long" /></div>
-          <div class="field"><label>Adicional</label><input class="input" id="f_adic" /></div>
+          <div class="field"><label id="fldNi">NI</label><input class="input" id="f_ni" /></div>
+          <div class="field"><label id="fldCliente">Cliente *</label><input class="input" id="f_cliente" required /></div>
+          <div class="field"><label id="fldLocacion">Locación *</label><input class="input" id="f_locacion" required /></div>
+          <div class="field"><label id="fldDucto">Ducto</label><input class="input" id="f_ducto" /></div>
+          <div class="field"><label id="fldTramo">Tramo</label><input class="input" id="f_tramo" /></div>
+          <div class="field"><label id="fldPulgada">Pulgada (Ø)</label><input class="input" id="f_pulgada" /></div>
+          <div class="field"><label id="fldLong">Longitud</label><input class="input" id="f_long" /></div>
+          <div class="field"><label id="fldTipo">Tipo (ej. Obra)</label><input class="input" id="f_tipo" /></div>
+          <div class="field"><label id="fldAdic">Adicional</label><input class="input" id="f_adic" /></div>
           <div class="field">
-            <label>Status</label>
+            <label id="fldStatus">Status</label>
             <select class="select" id="f_status">
               <option value="Contratada">Contratada</option>
               <option value="contratado">contratado</option>
               <option value="Licitando">Licitando</option>
             </select>
           </div>
-          <div class="field"><label>Fecha / Ref.</label><input class="input" id="f_fechaRef" /></div>
-          <div class="field"><label>Estado final</label><input class="input" id="f_estadoFinal" /></div>
-          <div class="field"><label>Notas de campo</label><input class="input" id="f_notas" /></div>
+          <div class="field"><label id="fldFechaRef">Fecha / Ref.</label><input class="input" id="f_fechaRef" /></div>
+          <div class="field"><label id="fldEstadoFinal">Estado final (ej. listo)</label><input class="input" id="f_estadoFinal" /></div>
+          <div class="field" style="grid-column:1 / -1;"><label id="fldNotas">Notas de campo</label><input class="input" id="f_notas" /></div>
         </div>
         <div class="checks-row">
           <label><input type="checkbox" id="f_limp" /> Limp.</label>
@@ -313,16 +317,351 @@
           <label><input type="checkbox" id="f_tfi" /> TFI</label>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
-          <button type="button" class="btn btn-light" onclick="closeJobModal()">Cancelar</button>
-          <button type="submit" class="btn btn-accent">Guardar</button>
+          <button type="button" class="btn btn-light" id="btnCancelJob" onclick="closeJobModal()">Cancelar</button>
+          <button type="submit" class="btn btn-accent" id="btnSaveJob">Guardar</button>
         </div>
       </form>
     </div>
   </div>
 
-  <footer>Control de Trabajos & Inspecciones · by Fran SaLou</footer>
+  <!-- Modal Calendario / Texto -->
+  <div class="modal-backdrop" id="promptModal" onclick="handleBackdropClick(event, 'promptModal')">
+    <div class="modal" style="max-width:460px;" onclick="event.stopPropagation()">
+      <h3 id="promptTitle">Editar</h3>
+      <p class="kpi-note" id="promptHint" style="margin:6px 0 10px;"></p>
+      <input class="input" id="promptInput" />
+      <div id="promptChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button type="button" class="btn btn-light" onclick="closePromptModal(null)">Cancelar</button>
+        <button type="button" class="btn btn-accent" onclick="confirmPromptModal()">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación -->
+  <div class="modal-backdrop" id="confirmModal" onclick="handleBackdropClick(event, 'confirmModal')">
+    <div class="modal" style="max-width:420px;" onclick="event.stopPropagation()">
+      <h3 id="confirmTitle">Confirmar acción</h3>
+      <p class="kpi-note" id="confirmMessage" style="margin:8px 0 14px;font-size:13px;color:var(--text);"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-light" onclick="closeConfirmModal(false)">Cancelar</button>
+        <button type="button" class="btn btn-danger" onclick="closeConfirmModal(true)">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <footer>Control de Trabajos &amp; Inspecciones · by Fran SaLou</footer>
 
   <script>
+    const I18N = {
+      es: {
+        appTitle: "Control de Trabajos & Inspecciones",
+        appSub: "Gestión de Ductos, Herramientas y Cronograma Anual · by Fran SaLou",
+        installApp: "Instalar App",
+        installNow: "Instalar App ahora",
+        newJob: "+ Nuevo Trabajo",
+        whatsapp: "WhatsApp",
+        csv: "Exportar CSV",
+        json: "Respaldo JSON",
+        importJson: "Importar JSON",
+        tabJobs: "Trabajos",
+        tabCalendar: "Calendario Anual",
+        tabCrews: "Cuadrillas",
+        tabSettings: "Configuración",
+        searchPlaceholder: "Buscar NI, cliente, tramo...",
+        allClients: "Todos los clientes",
+        allLocations: "Todas las locaciones",
+        allStatuses: "Todos los estados",
+        statusContracted: "Contratada / Contratado",
+        statusBidding: "Licitando",
+        statusReady: "Listo",
+        allTools: "Todas las herramientas",
+        toolLimp: "Limpieza",
+        toolPlacas: "Placas",
+        toolGeo: "Geo",
+        toolMfl: "MFL",
+        toolTfi: "TFI",
+        toolImu: "Adic. IMU",
+        kpiTotalJobs: "Total de Trabajos",
+        kpiContractedBidding: (c, l) => `${c} contratados · ${l} licitando`,
+        kpiKmTotal: "Longitud Informada",
+        kpiReadyCount: (r) => `${r} trabajos marcados como "listo"`,
+        kpiToolsTitle: "Herramientas y Servicios a Utilizar",
+        kpiOfJobs: (n, t) => `${n} de ${t} trabajos`,
+        kpiOpStatus: "Estado Operativo",
+        kpiReadyNote: 'Con avance "listo" registrado',
+        kpiBiddingTitle: "Licitaciones Activas",
+        kpiBiddingNote: "Pendientes de adjudicación",
+        alertFaltaOC: (n) => `Falta OC: ${n}`,
+        alertSinNI: (n) => `Sin NI: ${n}`,
+        alertDiam: (n) => `Diámetro "?": ${n}`,
+        th: ["#","NI","Cliente","Locación","Ducto","Tramo","Ø","Long.","Limp.","Placas","Geo","MFL","TFI","Adic.","Status","Avance","Notas","Acciones"],
+        editBtn: "Editar",
+        delBtn: "Borrar",
+        year: "Año:",
+        month: "Mes:",
+        allYear: "Todo el año (12 meses)",
+        monthsFull: ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
+        monthsShort: ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],
+        crew: "Cuadrilla:",
+        allCrews: "Todas",
+        addScheduleRow: "+ Agregar Fila / Proyecto",
+        projectCol: "Proyecto / Ducto",
+        createCrewTitle: "Crear nueva cuadrilla",
+        createCrewPlaceholder: "Ej: FF - JG, FM - HS...",
+        createBtn: "Crear",
+        activeCrewsTitle: "Cuadrillas activas y días asignados",
+        daysAssigned: (d) => `${d} días asignados`,
+        langThemeTitle: "Idioma y Tema",
+        langLabel: "Idioma",
+        themeLabel: "Tema de color",
+        compactLabel: "Filas compactas",
+        highlightOCLabel: "Resaltar alerta Falta OC",
+        installBackupTitle: "Instalación y Respaldo",
+        installDefaultNote: "Publicá los archivos en GitHub Pages (HTTPS) o servidor local (HTTP) para habilitar la instalación nativa en PC y celular.",
+        installReadyNote: "Esta aplicación está lista para instalarse como app nativa en tu dispositivo.",
+        installDoneNote: "Aplicación instalada correctamente.",
+        restoreBtn: "Restaurar datos originales",
+        modalNewJob: "Nuevo Trabajo",
+        modalEditJob: (id) => `Editar Trabajo #${id}`,
+        fldNi: "NI",
+        fldCliente: "Cliente *",
+        fldLocacion: "Locación *",
+        fldDucto: "Ducto",
+        fldTramo: "Tramo",
+        fldPulgada: "Pulgada (Ø)",
+        fldLong: "Longitud",
+        fldTipo: "Tipo (ej. Obra)",
+        fldAdic: "Adicional",
+        fldStatus: "Status",
+        fldFechaRef: "Fecha / Ref.",
+        fldEstadoFinal: "Estado final (ej. listo)",
+        fldNotas: "Notas de campo",
+        cancelBtn: "Cancelar",
+        saveBtn: "Guardar",
+        confirmBtn: "Confirmar",
+        toastCopied: "Resumen copiado al portapapeles.",
+        toastImported: "Respaldo importado.",
+        toastInvalidJson: "Archivo JSON inválido.",
+        toastRestored: "Datos originales restaurados.",
+        confirmDeleteJob: "¿Eliminar este trabajo?",
+        confirmDeleteCrew: (name) => `¿Borrar la cuadrilla "${name}"?`,
+        confirmRestore: "¿Restaurar todos los datos originales de la planilla?",
+        promptCrewTitle: (proj, iso) => `Cuadrilla para ${proj} (${iso})`,
+        promptCrewHint: "Escribí o tocá una cuadrilla. Dejá vacío para limpiar la celda.",
+        promptNewRowTitle: "Nuevo proyecto en el calendario",
+        promptNewRowHint: "Ingresá el nombre del proyecto, ducto o tramo:",
+        promptRenameRowTitle: "Renombrar fila",
+        promptRenameRowHint: "Nuevo nombre para la fila:"
+      },
+      en: {
+        appTitle: "Jobs & Inspections Control",
+        appSub: "Pipelines, Tools & Annual Schedule Management · by Fran SaLou",
+        installApp: "Install App",
+        installNow: "Install App now",
+        newJob: "+ New Job",
+        whatsapp: "WhatsApp",
+        csv: "Export CSV",
+        json: "JSON Backup",
+        importJson: "Import JSON",
+        tabJobs: "Jobs",
+        tabCalendar: "Annual Calendar",
+        tabCrews: "Crews",
+        tabSettings: "Settings",
+        searchPlaceholder: "Search NI, client, section...",
+        allClients: "All clients",
+        allLocations: "All locations",
+        allStatuses: "All statuses",
+        statusContracted: "Contracted",
+        statusBidding: "Bidding",
+        statusReady: "Ready",
+        allTools: "All tools",
+        toolLimp: "Cleaning",
+        toolPlacas: "Gauging",
+        toolGeo: "Geo",
+        toolMfl: "MFL",
+        toolTfi: "TFI",
+        toolImu: "Add. IMU",
+        kpiTotalJobs: "Total Jobs",
+        kpiContractedBidding: (c, l) => `${c} contracted · ${l} bidding`,
+        kpiKmTotal: "Reported Length",
+        kpiReadyCount: (r) => `${r} jobs marked as "listo"`,
+        kpiToolsTitle: "Tools & Services to Use",
+        kpiOfJobs: (n, t) => `${n} of ${t} jobs`,
+        kpiOpStatus: "Operational Status",
+        kpiReadyNote: 'With "listo" progress recorded',
+        kpiBiddingTitle: "Active Bids",
+        kpiBiddingNote: "Awaiting award",
+        alertFaltaOC: (n) => `Missing PO: ${n}`,
+        alertSinNI: (n) => `No NI: ${n}`,
+        alertDiam: (n) => `Diameter "?": ${n}`,
+        th: ["#","NI","Client","Location","Pipeline","Section","Ø","Length","Clean.","Gauge","Geo","MFL","TFI","Add.","Status","Progress","Notes","Actions"],
+        editBtn: "Edit",
+        delBtn: "Delete",
+        year: "Year:",
+        month: "Month:",
+        allYear: "Full year (12 months)",
+        monthsFull: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+        monthsShort: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+        crew: "Crew:",
+        allCrews: "All",
+        addScheduleRow: "+ Add Row / Project",
+        projectCol: "Project / Pipeline",
+        createCrewTitle: "Create new crew",
+        createCrewPlaceholder: "Ex: FF - JG, FM - HS...",
+        createBtn: "Create",
+        activeCrewsTitle: "Active crews & assigned days",
+        daysAssigned: (d) => `${d} days assigned`,
+        langThemeTitle: "Language & Theme",
+        langLabel: "Language",
+        themeLabel: "Color theme",
+        compactLabel: "Compact rows",
+        highlightOCLabel: "Highlight Missing PO alert",
+        installBackupTitle: "Installation & Backup",
+        installDefaultNote: "Host files on GitHub Pages (HTTPS) or a local server (HTTP) to enable native install on desktop and mobile.",
+        installReadyNote: "This app is ready to be installed natively on your device.",
+        installDoneNote: "App installed successfully.",
+        restoreBtn: "Restore original data",
+        modalNewJob: "New Job",
+        modalEditJob: (id) => `Edit Job #${id}`,
+        fldNi: "NI",
+        fldCliente: "Client *",
+        fldLocacion: "Location *",
+        fldDucto: "Pipeline",
+        fldTramo: "Section",
+        fldPulgada: "Size (Ø)",
+        fldLong: "Length",
+        fldTipo: "Type (e.g. Obra)",
+        fldAdic: "Additional",
+        fldStatus: "Status",
+        fldFechaRef: "Date / Ref.",
+        fldEstadoFinal: "Final status (e.g. listo)",
+        fldNotas: "Field notes",
+        cancelBtn: "Cancel",
+        saveBtn: "Save",
+        confirmBtn: "Confirm",
+        toastCopied: "Summary copied to clipboard.",
+        toastImported: "Backup imported.",
+        toastInvalidJson: "Invalid JSON file.",
+        toastRestored: "Original data restored.",
+        confirmDeleteJob: "Delete this job?",
+        confirmDeleteCrew: (name) => `Delete crew "${name}"?`,
+        confirmRestore: "Restore all original sheet data?",
+        promptCrewTitle: (proj, iso) => `Crew for ${proj} (${iso})`,
+        promptCrewHint: "Type or tap a crew. Leave blank to clear cell.",
+        promptNewRowTitle: "New calendar project",
+        promptNewRowHint: "Enter project, pipeline, or section name:",
+        promptRenameRowTitle: "Rename row",
+        promptRenameRowHint: "New name for this row:"
+      },
+      pt: {
+        appTitle: "Controle de Trabalhos & Inspeções",
+        appSub: "Gestão de Dutos, Ferramentas e Cronograma Anual · by Fran SaLou",
+        installApp: "Instalar App",
+        installNow: "Instalar App agora",
+        newJob: "+ Novo Trabalho",
+        whatsapp: "WhatsApp",
+        csv: "Exportar CSV",
+        json: "Backup JSON",
+        importJson: "Importar JSON",
+        tabJobs: "Trabalhos",
+        tabCalendar: "Calendário Anual",
+        tabCrews: "Equipes",
+        tabSettings: "Configuração",
+        searchPlaceholder: "Buscar NI, cliente, trecho...",
+        allClients: "Todos os clientes",
+        allLocations: "Todas as localidades",
+        allStatuses: "Todos os status",
+        statusContracted: "Contratada / Contratado",
+        statusBidding: "Licitação",
+        statusReady: "Pronto",
+        allTools: "Todas as ferramentas",
+        toolLimp: "Limpeza",
+        toolPlacas: "Placas",
+        toolGeo: "Geo",
+        toolMfl: "MFL",
+        toolTfi: "TFI",
+        toolImu: "Adic. IMU",
+        kpiTotalJobs: "Total de Trabalhos",
+        kpiContractedBidding: (c, l) => `${c} contratados · ${l} licitando`,
+        kpiKmTotal: "Extensão Informada",
+        kpiReadyCount: (r) => `${r} trabalhos marcados como "listo"`,
+        kpiToolsTitle: "Ferramentas e Serviços a Utilizar",
+        kpiOfJobs: (n, t) => `${n} de ${t} trabalhos`,
+        kpiOpStatus: "Status Operacional",
+        kpiReadyNote: 'Com avanço "listo" registrado',
+        kpiBiddingTitle: "Licitações Ativas",
+        kpiBiddingNote: "Aguardando adjudicação",
+        alertFaltaOC: (n) => `Falta OC: ${n}`,
+        alertSinNI: (n) => `Sem NI: ${n}`,
+        alertDiam: (n) => `Diâmetro "?": ${n}`,
+        th: ["#","NI","Cliente","Localidade","Duto","Trecho","Ø","Comp.","Limp.","Placas","Geo","MFL","TFI","Adic.","Status","Avanço","Notas","Ações"],
+        editBtn: "Editar",
+        delBtn: "Excluir",
+        year: "Ano:",
+        month: "Mês:",
+        allYear: "Ano inteiro (12 meses)",
+        monthsFull: ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"],
+        monthsShort: ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],
+        crew: "Equipe:",
+        allCrews: "Todas",
+        addScheduleRow: "+ Adicionar Linha / Projeto",
+        projectCol: "Projeto / Duto",
+        createCrewTitle: "Criar nova equipe",
+        createCrewPlaceholder: "Ex: FF - JG, FM - HS...",
+        createBtn: "Criar",
+        activeCrewsTitle: "Equipes ativas e dias atribuídos",
+        daysAssigned: (d) => `${d} dias atribuídos`,
+        langThemeTitle: "Idioma e Tema",
+        langLabel: "Idioma",
+        themeLabel: "Tema de cor",
+        compactLabel: "Linhas compactas",
+        highlightOCLabel: "Destacar alerta Falta OC",
+        installBackupTitle: "Instalação e Backup",
+        installDefaultNote: "Publique os arquivos no GitHub Pages (HTTPS) ou servidor local (HTTP) para habilitar a instalação nativa no PC e celular.",
+        installReadyNote: "Este aplicativo está pronto para ser instalado no seu dispositivo.",
+        installDoneNote: "Aplicativo instalado com sucesso.",
+        restoreBtn: "Restaurar dados originais",
+        modalNewJob: "Novo Trabalho",
+        modalEditJob: (id) => `Editar Trabalho #${id}`,
+        fldNi: "NI",
+        fldCliente: "Cliente *",
+        fldLocacion: "Localidade *",
+        fldDucto: "Duto",
+        fldTramo: "Trecho",
+        fldPulgada: "Polegada (Ø)",
+        fldLong: "Comprimento",
+        fldTipo: "Tipo (ex. Obra)",
+        fldAdic: "Adicional",
+        fldStatus: "Status",
+        fldFechaRef: "Data / Ref.",
+        fldEstadoFinal: "Status final (ex. listo)",
+        fldNotas: "Notas de campo",
+        cancelBtn: "Cancelar",
+        saveBtn: "Salvar",
+        confirmBtn: "Confirmar",
+        toastCopied: "Resumo copiado para a área de transferência.",
+        toastImported: "Backup importado.",
+        toastInvalidJson: "Arquivo JSON inválido.",
+        toastRestored: "Dados originais restaurados.",
+        confirmDeleteJob: "Excluir este trabalho?",
+        confirmDeleteCrew: (name) => `Excluir a equipe "${name}"?`,
+        confirmRestore: "Restaurar todos os dados originais da planilha?",
+        promptCrewTitle: (proj, iso) => `Equipe para ${proj} (${iso})`,
+        promptCrewHint: "Digite ou toque em uma equipe. Deixe vazio para limpar.",
+        promptNewRowTitle: "Novo projeto no calendário",
+        promptNewRowHint: "Informe o nome do projeto, duto ou trecho:",
+        promptRenameRowTitle: "Renomear linha",
+        promptRenameRowHint: "Novo nome para a linha:"
+      }
+    };
+
+    function t() {
+      return I18N[state.settings?.lang] || I18N.es;
+    }
+
     const INITIAL_JOBS = [
       { id: 1, ni: "5018", cliente: "ERAMET", locacion: "Puna", ducto: "Tramo 3", tramo: "Pocitos – Fenix", pulgada: "6”", long: "134 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "", tipo: "", status: "Contratada", fechaRef: "", estadoFinal: "", notas: "" },
       { id: 2, ni: "4995", cliente: "TECPETROL", locacion: "Neuquén", ducto: "Gasoducto", tramo: "Los Bastos – U.Lact", pulgada: "6”", long: "15 km", limp: true, placas: true, geo: true, mfl: true, tfi: false, adic: "IMU", tipo: "", status: "Contratada", fechaRef: "20/02", estadoFinal: "listo", notas: "" },
@@ -359,12 +698,24 @@
     ];
 
     const INITIAL_CREWS = [
-      { name: "FF -JG", color: "#0284c7" },
-      { name: "FM-HS", color: "#d97706" },
-      { name: "FM -BC", color: "#059669" },
+      { name: "FF - JG", color: "#0284c7" },
+      { name: "FM - HS", color: "#d97706" },
+      { name: "FM - BC", color: "#059669" },
       { name: "HS - FF", color: "#7c3aed" },
       { name: "HS", color: "#9333ea" }
     ];
+
+    function normalizeCrewName(name) {
+      const clean = String(name || "").replace(/\s*[–—-]\s*/g, " - ").replace(/\s+/g, " ").trim();
+      const map = {
+        "ff - jg": "FF - JG",
+        "fm - hs": "FM - HS",
+        "fm - bc": "FM - BC",
+        "hs - ff": "HS - FF",
+        "hs": "HS"
+      };
+      return map[clean.toLowerCase()] || clean;
+    }
 
     function buildInitialSchedule() {
       const rows = [
@@ -377,52 +728,122 @@
         { proyecto: "Litoral 16”", days: {} },
         { proyecto: "TSM 18”", days: {} }
       ];
-      for (let d = 14; d <= 28; d++) rows[0].days[`2026-02-${String(d).padStart(2, "0")}`] = "FF -JG";
-      for (let d = 14; d <= 20; d++) rows[1].days[`2026-02-${String(d).padStart(2, "0")}`] = "FM-HS";
-      for (let d = 21; d <= 28; d++) rows[2].days[`2026-02-${String(d).padStart(2, "0")}`] = "FM-HS";
+      for (let d = 14; d <= 28; d++) rows[0].days[`2026-02-${String(d).padStart(2, "0")}`] = "FF - JG";
+      for (let d = 14; d <= 20; d++) rows[1].days[`2026-02-${String(d).padStart(2, "0")}`] = "FM - HS";
+      for (let d = 21; d <= 28; d++) rows[2].days[`2026-02-${String(d).padStart(2, "0")}`] = "FM - HS";
       for (let d = 1; d <= 8; d++) rows[3].days[`2026-03-${String(d).padStart(2, "0")}`] = d === 1 ? "HS - FF" : "HS";
-      for (let d = 1; d <= 14; d++) rows[4].days[`2026-03-${String(d).padStart(2, "0")}`] = "FM -BC";
-      for (let d = 15; d <= 20; d++) rows[6].days[`2026-03-${String(d).padStart(2, "0")}`] = d === 15 ? "HS – FF" : "HS";
+      for (let d = 1; d <= 14; d++) rows[4].days[`2026-03-${String(d).padStart(2, "0")}`] = "FM - BC";
+      for (let d = 15; d <= 20; d++) rows[6].days[`2026-03-${String(d).padStart(2, "0")}`] = d === 15 ? "HS - FF" : "HS";
       return rows;
     }
 
-    const STORAGE_KEY = "fsl_control_inspecciones_v2";
+    const STORAGE_KEY = "fsl_control_inspecciones_v3";
     let state = loadState();
     let deferredPrompt = null;
+    let alertMode = "";
+
+    function showToast(msg) {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity .25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function isStandaloneMode() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function isIosSafari() {
+      const ua = window.navigator.userAgent;
+      const isIos = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      const isWebkit = /WebKit/.test(ua);
+      return isIos && isWebkit && !isStandaloneMode();
+    }
+
+    function updateInstallUI() {
+      const btnTop = document.getElementById("btnInstall");
+      const btnSet = document.getElementById("btnInstallSettings");
+      const note = document.getElementById("installStatusNote");
+      const iosBox = document.getElementById("iosInstallGuide");
+      const tr = t();
+
+      if (isStandaloneMode()) {
+        btnTop.style.display = "none";
+        btnSet.style.display = "none";
+        note.textContent = tr.installDoneNote;
+        iosBox.style.display = "none";
+        return;
+      }
+
+      if (deferredPrompt) {
+        btnTop.style.display = "inline-flex";
+        btnSet.style.display = "inline-flex";
+        note.textContent = tr.installReadyNote;
+      } else {
+        btnTop.style.display = "none";
+        btnSet.style.display = "none";
+        note.textContent = tr.installDefaultNote;
+      }
+      iosBox.style.display = isIosSafari() ? "block" : "none";
+    }
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      document.getElementById("btnInstall").style.display = "inline-block";
-      document.getElementById("btnInstallSettings").style.display = "inline-block";
-      document.getElementById("installStatusNote").textContent = "Esta aplicación está lista para instalarse como app nativa en tu dispositivo.";
+      updateInstallUI();
     });
 
     window.addEventListener("appinstalled", () => {
       deferredPrompt = null;
-      document.getElementById("btnInstall").style.display = "none";
-      document.getElementById("btnInstallSettings").style.display = "none";
-      document.getElementById("installStatusNote").textContent = "Aplicación instalada correctamente.";
+      updateInstallUI();
+      showToast(t().installDoneNote);
     });
 
-    function installApp() {
+    async function installApp() {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(() => {
+      try {
+        await deferredPrompt.userChoice;
+      } finally {
         deferredPrompt = null;
-        document.getElementById("btnInstall").style.display = "none";
-        document.getElementById("btnInstallSettings").style.display = "none";
-      });
+        updateInstallUI();
+      }
     }
 
     if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    function sanitizeSchedule(sched) {
+      return (Array.isArray(sched) ? sched : []).map(row => {
+        const cleanDays = {};
+        Object.entries(row.days || {}).forEach(([k, v]) => {
+          if (v) cleanDays[k] = normalizeCrewName(v);
+        });
+        return { proyecto: String(row.proyecto || ""), days: cleanDays };
+      });
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fsl_control_inspecciones_v2");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            jobs: Array.isArray(parsed.jobs) ? parsed.jobs : JSON.parse(JSON.stringify(INITIAL_JOBS)),
+            schedule: sanitizeSchedule(parsed.schedule && parsed.schedule.length ? parsed.schedule : buildInitialSchedule()),
+            crews: Array.isArray(parsed.crews) && parsed.crews.length ? parsed.crews.map(c => ({ name: normalizeCrewName(c.name), color: c.color || "#0284c7" })) : JSON.parse(JSON.stringify(INITIAL_CREWS)),
+            settings: Object.assign({ lang: "es", theme: "slate", compact: false, highlightOC: true }, parsed.settings || {})
+          };
+        }
       } catch (e) {}
       return {
         jobs: JSON.parse(JSON.stringify(INITIAL_JOBS)),
@@ -436,6 +857,86 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
+    function applyStaticTranslations() {
+      const tr = t();
+      document.documentElement.lang = state.settings.lang || "es";
+      document.title = `${tr.appTitle} · by Fran SaLou`;
+      document.getElementById("appTitle").textContent = tr.appTitle;
+      document.getElementById("appSub").textContent = tr.appSub;
+      document.getElementById("btnInstall").textContent = tr.installApp;
+      document.getElementById("btnInstallSettings").textContent = tr.installNow;
+      document.getElementById("btnNewJob").textContent = tr.newJob;
+      document.getElementById("btnWhatsApp").textContent = tr.whatsapp;
+      document.getElementById("btnCSV").textContent = tr.csv;
+      document.getElementById("btnJSON").textContent = tr.json;
+      document.getElementById("btnImportText").textContent = tr.importJson;
+
+      document.getElementById("tabBtn-jobs").textContent = tr.tabJobs;
+      document.getElementById("tabBtn-calendar").textContent = tr.tabCalendar;
+      document.getElementById("tabBtn-crews").textContent = tr.tabCrews;
+      document.getElementById("tabBtn-settings").textContent = tr.tabSettings;
+
+      document.getElementById("qSearch").placeholder = tr.searchPlaceholder;
+      document.getElementById("fStatus").innerHTML = `
+        <option value="">${tr.allStatuses}</option>
+        <option value="contratada">${tr.statusContracted}</option>
+        <option value="licitando">${tr.statusBidding}</option>
+        <option value="listo">${tr.statusReady}</option>
+      `;
+      document.getElementById("fTool").innerHTML = `
+        <option value="">${tr.allTools}</option>
+        <option value="limp">${tr.toolLimp}</option>
+        <option value="placas">${tr.toolPlacas}</option>
+        <option value="geo">${tr.toolGeo}</option>
+        <option value="mfl">${tr.toolMfl}</option>
+        <option value="tfi">${tr.toolTfi}</option>
+        <option value="imu">${tr.toolImu}</option>
+      `;
+
+      document.getElementById("jobsTheadRow").innerHTML = tr.th.map(h => `<th>${esc(h)}</th>`).join("");
+
+      document.getElementById("lblYear").textContent = tr.year;
+      document.getElementById("lblMonth").textContent = tr.month;
+      const curMonth = document.getElementById("calMonth").value || "ALL";
+      document.getElementById("calMonth").innerHTML =
+        `<option value="ALL">${tr.allYear}</option>` +
+        tr.monthsFull.map((m, idx) => `<option value="${idx}">${m}</option>`).join("");
+      document.getElementById("calMonth").value = curMonth;
+      document.getElementById("lblCrew").textContent = tr.crew;
+      document.getElementById("btnAddScheduleRow").textContent = tr.addScheduleRow;
+
+      document.getElementById("lblCreateCrew").textContent = tr.createCrewTitle;
+      document.getElementById("newCrewName").placeholder = tr.createCrewPlaceholder;
+      document.getElementById("btnCreateCrew").textContent = tr.createBtn;
+      document.getElementById("lblActiveCrews").textContent = tr.activeCrewsTitle;
+
+      document.getElementById("lblLangTheme").textContent = tr.langThemeTitle;
+      document.getElementById("lblLang").textContent = tr.langLabel;
+      document.getElementById("lblTheme").textContent = tr.themeLabel;
+      document.getElementById("lblCompact").textContent = tr.compactLabel;
+      document.getElementById("lblHighlightOC").textContent = tr.highlightOCLabel;
+      document.getElementById("lblInstallBackup").textContent = tr.installBackupTitle;
+      document.getElementById("btnRestore").textContent = tr.restoreBtn;
+
+      document.getElementById("fldNi").textContent = tr.fldNi;
+      document.getElementById("fldCliente").textContent = tr.fldCliente;
+      document.getElementById("fldLocacion").textContent = tr.fldLocacion;
+      document.getElementById("fldDucto").textContent = tr.fldDucto;
+      document.getElementById("fldTramo").textContent = tr.fldTramo;
+      document.getElementById("fldPulgada").textContent = tr.fldPulgada;
+      document.getElementById("fldLong").textContent = tr.fldLong;
+      document.getElementById("fldTipo").textContent = tr.fldTipo;
+      document.getElementById("fldAdic").textContent = tr.fldAdic;
+      document.getElementById("fldStatus").textContent = tr.fldStatus;
+      document.getElementById("fldFechaRef").textContent = tr.fldFechaRef;
+      document.getElementById("fldEstadoFinal").textContent = tr.fldEstadoFinal;
+      document.getElementById("fldNotas").textContent = tr.fldNotas;
+      document.getElementById("btnCancelJob").textContent = tr.cancelBtn;
+      document.getElementById("btnSaveJob").textContent = tr.saveBtn;
+
+      updateInstallUI();
+    }
+
     function applySettings() {
       document.documentElement.setAttribute("data-theme", state.settings.theme || "slate");
       document.getElementById("cfgLang").value = state.settings.lang || "es";
@@ -443,6 +944,7 @@
       document.getElementById("cfgCompact").checked = Boolean(state.settings.compact);
       document.getElementById("cfgHighlightOC").checked = state.settings.highlightOC !== false;
       document.getElementById("jobsTable").classList.toggle("compact", Boolean(state.settings.compact));
+      applyStaticTranslations();
     }
 
     function updateSetting(key, val) {
@@ -464,65 +966,75 @@
       return m ? parseFloat(m[0]) : 0;
     }
 
+    function formatKm(val) {
+      const rounded = Math.round((Number(val) || 0) * 100) / 100;
+      return `${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)} km`;
+    }
+
     function populateFilters() {
+      const tr = t();
       const clientes = [...new Set(state.jobs.map(j => j.cliente).filter(Boolean))].sort();
       const locaciones = [...new Set(state.jobs.map(j => j.locacion).filter(Boolean))].sort();
       const selC = document.getElementById("fCliente");
       const curC = selC.value;
-      selC.innerHTML = `<option value="">Todos los clientes (${clientes.length})</option>` + clientes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      selC.innerHTML = `<option value="">${tr.allClients} (${clientes.length})</option>` + clientes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
       selC.value = curC;
 
       const selL = document.getElementById("fLocacion");
       const curL = selL.value;
-      selL.innerHTML = `<option value="">Todas las locaciones (${locaciones.length})</option>` + locaciones.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
+      selL.innerHTML = `<option value="">${tr.allLocations} (${locaciones.length})</option>` + locaciones.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
       selL.value = curL;
     }
 
     function renderSummaryGrid() {
+      const tr = t();
+      const activeTool = document.getElementById("fTool").value;
       const total = state.jobs.length;
       const kmTotal = state.jobs.reduce((acc, j) => acc + parseKm(j.long), 0);
       const contratados = state.jobs.filter(j => String(j.status).toLowerCase().includes("contrat")).length;
       const licitando = state.jobs.filter(j => String(j.status).toLowerCase().includes("licit")).length;
       const listos = state.jobs.filter(j => String(j.estadoFinal).toLowerCase().includes("listo")).length;
 
-      const cLimp = state.jobs.filter(j => j.limp).length;
-      const cPlacas = state.jobs.filter(j => j.placas).length;
-      const cGeo = state.jobs.filter(j => j.geo).length;
-      const cMfl = state.jobs.filter(j => j.mfl).length;
-      const cTfi = state.jobs.filter(j => j.tfi).length;
-      const cImu = state.jobs.filter(j => String(j.adic).toUpperCase().includes("IMU")).length;
+      const tools = [
+        { key: "limp", label: tr.toolLimp, count: state.jobs.filter(j => j.limp).length },
+        { key: "placas", label: tr.toolPlacas, count: state.jobs.filter(j => j.placas).length },
+        { key: "geo", label: tr.toolGeo, count: state.jobs.filter(j => j.geo).length },
+        { key: "mfl", label: tr.toolMfl, count: state.jobs.filter(j => j.mfl).length },
+        { key: "tfi", label: tr.toolTfi, count: state.jobs.filter(j => j.tfi).length },
+        { key: "imu", label: tr.toolImu, count: state.jobs.filter(j => String(j.adic).toUpperCase().includes("IMU")).length }
+      ];
 
       document.getElementById("summaryGrid").innerHTML = `
         <div class="card">
-          <div class="card-title">Total de Trabajos</div>
+          <div class="card-title">${tr.kpiTotalJobs}</div>
           <div class="kpi-big">${total}</div>
-          <div class="kpi-note">${contratados} contratados · ${licitando} licitando</div>
+          <div class="kpi-note">${tr.kpiContractedBidding(contratados, licitando)}</div>
         </div>
         <div class="card">
-          <div class="card-title">Longitud Informada</div>
-          <div class="kpi-big">${kmTotal} km</div>
-          <div class="kpi-note">${listos} trabajos marcados como "listo"</div>
+          <div class="card-title">${tr.kpiKmTotal}</div>
+          <div class="kpi-big">${formatKm(kmTotal)}</div>
+          <div class="kpi-note">${tr.kpiReadyCount(listos)}</div>
         </div>
-        <div class="card" style="grid-column: span 2;">
-          <div class="card-title">Herramientas y Servicios a Utilizar</div>
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-title">${tr.kpiToolsTitle}</div>
           <div class="tool-grid">
-            <button class="tool-pill" onclick="quickFilterTool('limp')"><strong>Limpieza</strong><span>${cLimp} de ${total} trabajos</span></button>
-            <button class="tool-pill" onclick="quickFilterTool('placas')"><strong>Placas</strong><span>${cPlacas} de ${total} trabajos</span></button>
-            <button class="tool-pill" onclick="quickFilterTool('geo')"><strong>Geo</strong><span>${cGeo} de ${total} trabajos</span></button>
-            <button class="tool-pill" onclick="quickFilterTool('mfl')"><strong>MFL</strong><span>${cMfl} de ${total} trabajos</span></button>
-            <button class="tool-pill" onclick="quickFilterTool('tfi')"><strong>TFI</strong><span>${cTfi} de ${total} trabajos</span></button>
-            <button class="tool-pill" onclick="quickFilterTool('imu')"><strong>Adic. IMU</strong><span>${cImu} de ${total} trabajos</span></button>
+            ${tools.map(item => `
+              <button class="tool-pill ${activeTool === item.key ? "active-filter" : ""}" onclick="quickFilterTool('${item.key}')">
+                <strong>${esc(item.label)}</strong>
+                <span>${tr.kpiOfJobs(item.count, total)}</span>
+              </button>
+            `).join("")}
           </div>
         </div>
         <div class="card">
-          <div class="card-title">Estado Operativo</div>
+          <div class="card-title">${tr.kpiOpStatus}</div>
           <div class="kpi-big">${listos} / ${total}</div>
-          <div class="kpi-note">Con avance "listo" registrado</div>
+          <div class="kpi-note">${tr.kpiReadyNote}</div>
         </div>
         <div class="card">
-          <div class="card-title">Licitaciones Activas</div>
+          <div class="card-title">${tr.kpiBiddingTitle}</div>
           <div class="kpi-big">${licitando}</div>
-          <div class="kpi-note">Pendientes de adjudicación</div>
+          <div class="kpi-note">${tr.kpiBiddingNote}</div>
         </div>
       `;
     }
@@ -530,23 +1042,25 @@
     function quickFilterTool(tool) {
       const sel = document.getElementById("fTool");
       sel.value = sel.value === tool ? "" : tool;
+      renderSummaryGrid();
       renderJobs();
     }
 
     function renderAlerts() {
+      const tr = t();
       const faltaOC = state.jobs.filter(j => String(j.ni).toLowerCase().includes("falta oc")).length;
       const sinNI = state.jobs.filter(j => !String(j.ni || "").trim()).length;
       const diamDuda = state.jobs.filter(j => String(j.pulgada || "").trim() === "?").length;
       let html = "";
-      if (faltaOC) html += `<button class="alert-chip" onclick="filterByAlert('oc')">Falta OC: ${faltaOC}</button>`;
-      if (sinNI) html += `<button class="alert-chip warn" onclick="filterByAlert('sin_ni')">Sin NI: ${sinNI}</button>`;
-      if (diamDuda) html += `<button class="alert-chip warn" onclick="filterByAlert('diam')">Diámetro "?": ${diamDuda}</button>`;
+      if (faltaOC) html += `<button class="alert-chip ${alertMode === "oc" ? "selected" : ""}" onclick="filterByAlert('oc')">${tr.alertFaltaOC(faltaOC)}</button>`;
+      if (sinNI) html += `<button class="alert-chip warn ${alertMode === "sin_ni" ? "selected" : ""}" onclick="filterByAlert('sin_ni')">${tr.alertSinNI(sinNI)}</button>`;
+      if (diamDuda) html += `<button class="alert-chip warn ${alertMode === "diam" ? "selected" : ""}" onclick="filterByAlert('diam')">${tr.alertDiam(diamDuda)}</button>`;
       document.getElementById("alertsBar").innerHTML = html;
     }
 
-    let alertMode = "";
     function filterByAlert(mode) {
       alertMode = alertMode === mode ? "" : mode;
+      renderAlerts();
       renderJobs();
     }
 
@@ -569,7 +1083,7 @@
         if (alertMode === "sin_ni" && String(j.ni || "").trim() !== "") return false;
         if (alertMode === "diam" && String(j.pulgada || "").trim() !== "?") return false;
         if (q) {
-          const blob = `${j.ni} ${j.cliente} ${j.locacion} ${j.ducto} ${j.tramo} ${j.pulgada} ${j.notas}`.toLowerCase();
+          const blob = `${j.ni} ${j.cliente} ${j.locacion} ${j.ducto} ${j.tramo} ${j.pulgada} ${j.tipo} ${j.notas}`.toLowerCase();
           if (!blob.includes(q)) return false;
         }
         return true;
@@ -577,6 +1091,7 @@
     }
 
     function renderJobs() {
+      const tr = t();
       const list = getFilteredJobs();
       document.getElementById("jobsTbody").innerHTML = list.map(j => {
         const isOC = String(j.ni).toLowerCase().includes("falta oc");
@@ -586,13 +1101,13 @@
           ? `<span class="badge badge-warn">${esc(j.status)}</span>`
           : `<span class="badge">${esc(j.status)}</span>`;
         const avanceBadge = String(j.estadoFinal).toLowerCase().includes("listo")
-          ? `<span class="badge badge-ok">listo${j.fechaRef ? " (" + esc(j.fechaRef) + ")" : ""}</span>`
+          ? `<span class="badge badge-ok">${esc(j.estadoFinal)}${j.fechaRef ? " (" + esc(j.fechaRef) + ")" : ""}</span>`
           : `<span>${esc(j.fechaRef || j.tipo || "-")}</span>`;
 
         return `
           <tr ${rowClass}>
             <td>${j.id}</td>
-            <td>${isOC ? `<span class="badge badge-err">Falta OC</span>` : esc(j.ni || "-")}</td>
+            <td>${isOC ? `<span class="badge badge-err">${esc(j.ni)}</span>` : esc(j.ni || "-")}</td>
             <td><strong>${esc(j.cliente)}</strong></td>
             <td>${esc(j.locacion)}</td>
             <td>${esc(j.ducto || "-")}</td>
@@ -609,8 +1124,8 @@
             <td>${avanceBadge}</td>
             <td>${esc(j.notas || "-")}</td>
             <td>
-              <button class="btn btn-light" style="padding:4px 8px;font-size:11px;" onclick="openJobModal(${j.id})">Editar</button>
-              <button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deleteJob(${j.id})">Borrar</button>
+              <button class="btn btn-light" style="padding:4px 8px;font-size:11px;" onclick="openJobModal(${j.id})">${esc(tr.editBtn)}</button>
+              <button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deleteJob(${j.id})">${esc(tr.delBtn)}</button>
             </td>
           </tr>
         `;
@@ -626,12 +1141,13 @@
     }
 
     function openJobModal(id = null) {
+      const tr = t();
       document.getElementById("jobForm").reset();
       document.getElementById("editId").value = "";
       if (id !== null) {
         const j = state.jobs.find(x => x.id === id);
         if (!j) return;
-        document.getElementById("modalTitle").textContent = `Editar Trabajo #${j.id}`;
+        document.getElementById("modalTitle").textContent = tr.modalEditJob(j.id);
         document.getElementById("editId").value = j.id;
         document.getElementById("f_ni").value = j.ni || "";
         document.getElementById("f_cliente").value = j.cliente || "";
@@ -640,6 +1156,7 @@
         document.getElementById("f_tramo").value = j.tramo || "";
         document.getElementById("f_pulgada").value = j.pulgada || "";
         document.getElementById("f_long").value = j.long || "";
+        document.getElementById("f_tipo").value = j.tipo || "";
         document.getElementById("f_adic").value = j.adic || "";
         document.getElementById("f_status").value = j.status || "Contratada";
         document.getElementById("f_fechaRef").value = j.fechaRef || "";
@@ -651,7 +1168,7 @@
         document.getElementById("f_mfl").checked = Boolean(j.mfl);
         document.getElementById("f_tfi").checked = Boolean(j.tfi);
       } else {
-        document.getElementById("modalTitle").textContent = "Nuevo Trabajo";
+        document.getElementById("modalTitle").textContent = tr.modalNewJob;
       }
       document.getElementById("jobModal").classList.add("open");
     }
@@ -672,6 +1189,7 @@
         tramo: document.getElementById("f_tramo").value.trim(),
         pulgada: document.getElementById("f_pulgada").value.trim(),
         long: document.getElementById("f_long").value.trim(),
+        tipo: document.getElementById("f_tipo").value.trim(),
         adic: document.getElementById("f_adic").value.trim(),
         status: document.getElementById("f_status").value,
         fechaRef: document.getElementById("f_fechaRef").value.trim(),
@@ -681,8 +1199,7 @@
         placas: document.getElementById("f_placas").checked,
         geo: document.getElementById("f_geo").checked,
         mfl: document.getElementById("f_mfl").checked,
-        tfi: document.getElementById("f_tfi").checked,
-        tipo: ""
+        tfi: document.getElementById("f_tfi").checked
       };
       if (editId) {
         const idx = state.jobs.findIndex(x => x.id === Number(editId));
@@ -695,8 +1212,68 @@
       renderAll();
     }
 
-    function deleteJob(id) {
-      if (!confirm("¿Eliminar este trabajo?")) return;
+    let confirmResolver = null;
+    function askConfirm(title, message) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      document.getElementById("confirmModal").classList.add("open");
+      return new Promise(resolve => { confirmResolver = resolve; });
+    }
+    function closeConfirmModal(ok) {
+      document.getElementById("confirmModal").classList.remove("open");
+      if (confirmResolver) {
+        const fn = confirmResolver;
+        confirmResolver = null;
+        fn(ok);
+      }
+    }
+
+    let promptResolver = null;
+    function askPrompt({ title, hint, value = "", chips = [] }) {
+      const tr = t();
+      document.getElementById("promptTitle").textContent = title;
+      document.getElementById("promptHint").textContent = hint;
+      const inp = document.getElementById("promptInput");
+      inp.value = value;
+      document.getElementById("btnCancelJob").textContent = tr.cancelBtn;
+      const chipBox = document.getElementById("promptChips");
+      chipBox.innerHTML = chips.map(c => `<button type="button" class="btn btn-light" style="padding:4px 8px;font-size:11px;" onclick="document.getElementById('promptInput').value='${esc(c)}'">${esc(c)}</button>`).join("");
+      document.getElementById("promptModal").classList.add("open");
+      setTimeout(() => inp.focus(), 30);
+      return new Promise(resolve => { promptResolver = resolve; });
+    }
+    function closePromptModal(val) {
+      document.getElementById("promptModal").classList.remove("open");
+      if (promptResolver) {
+        const fn = promptResolver;
+        promptResolver = null;
+        fn(val);
+      }
+    }
+    function confirmPromptModal() {
+      closePromptModal(document.getElementById("promptInput").value);
+    }
+
+    function handleBackdropClick(e, modalId) {
+      if (e.target.id === modalId) {
+        if (modalId === "jobModal") closeJobModal();
+        if (modalId === "promptModal") closePromptModal(null);
+        if (modalId === "confirmModal") closeConfirmModal(false);
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeJobModal();
+        closePromptModal(null);
+        closeConfirmModal(false);
+      }
+    });
+
+    async function deleteJob(id) {
+      const tr = t();
+      const ok = await askConfirm(tr.delBtn, tr.confirmDeleteJob);
+      if (!ok) return;
       state.jobs = state.jobs.filter(x => x.id !== id);
       saveState();
       renderAll();
@@ -719,24 +1296,27 @@
     }
 
     function getCrewColor(crewName) {
-      const found = state.crews.find(c => c.name.toLowerCase() === String(crewName || "").trim().toLowerCase());
+      const norm = normalizeCrewName(crewName).toLowerCase();
+      const found = state.crews.find(c => normalizeCrewName(c.name).toLowerCase() === norm);
       return found ? found.color : "#475569";
     }
 
     function renderCalendar() {
+      const tr = t();
       const year = document.getElementById("calYear").value;
       const monthFilter = document.getElementById("calMonth").value;
       const crewFilter = document.getElementById("calCrewFilter").value;
       const dates = getYearDates(year, monthFilter);
-      const monthNames = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+      const monthNames = tr.monthsShort;
 
-      const thead = `<tr><th class="sticky-col">Proyecto / Ducto</th>` +
+      const thead = `<tr><th class="sticky-col">${esc(tr.projectCol)}</th>` +
         dates.map(dt => `<th class="${(dt.dow === 0 || dt.dow === 6) ? "weekend" : ""}">${monthNames[dt.month]}<br/>${dt.day}</th>`).join("") +
         `</tr>`;
 
       const tbody = state.schedule.map((row, rIdx) => {
         const cells = dates.map(dt => {
-          const val = row.days[dt.iso] || "";
+          const rawVal = row.days[dt.iso] || "";
+          const val = rawVal ? normalizeCrewName(rawVal) : "";
           const matchFilter = !crewFilter || val === crewFilter;
           const style = val && matchFilter
             ? `background:${getCrewColor(val)};color:#fff;`
@@ -756,17 +1336,23 @@
       document.getElementById("calendarTable").innerHTML = `<thead>${thead}</thead><tbody>${tbody}</tbody>`;
     }
 
-    function editCalendarCell(rIdx, iso) {
-      const current = state.schedule[rIdx].days[iso] || "";
-      const names = state.crews.map(c => c.name).join(", ");
-      const next = prompt(`Cuadrilla para ${state.schedule[rIdx].proyecto} (${iso})\nDisponibles: ${names}\nDejá vacío para limpiar:`, current);
+    async function editCalendarCell(rIdx, iso) {
+      const tr = t();
+      const current = normalizeCrewName(state.schedule[rIdx].days[iso] || "");
+      const chipNames = state.crews.map(c => c.name);
+      const next = await askPrompt({
+        title: tr.promptCrewTitle(state.schedule[rIdx].proyecto, iso),
+        hint: tr.promptCrewHint,
+        value: current,
+        chips: chipNames
+      });
       if (next === null) return;
-      const clean = next.trim();
+      const clean = normalizeCrewName(next);
       if (!clean) {
         delete state.schedule[rIdx].days[iso];
       } else {
         state.schedule[rIdx].days[iso] = clean;
-        if (!state.crews.some(c => c.name.toLowerCase() === clean.toLowerCase())) {
+        if (!state.crews.some(c => normalizeCrewName(c.name).toLowerCase() === clean.toLowerCase())) {
           state.crews.push({ name: clean, color: "#0ea5e9" });
         }
       }
@@ -774,16 +1360,26 @@
       renderAll();
     }
 
-    function addScheduleRow() {
-      const name = prompt("Nombre del proyecto o tramo en el calendario:");
+    async function addScheduleRow() {
+      const tr = t();
+      const name = await askPrompt({
+        title: tr.promptNewRowTitle,
+        hint: tr.promptNewRowHint,
+        value: ""
+      });
       if (!name || !name.trim()) return;
       state.schedule.push({ proyecto: name.trim(), days: {} });
       saveState();
       renderCalendar();
     }
 
-    function renameScheduleRow(rIdx) {
-      const next = prompt("Nuevo nombre para la fila:", state.schedule[rIdx].proyecto);
+    async function renameScheduleRow(rIdx) {
+      const tr = t();
+      const next = await askPrompt({
+        title: tr.promptRenameRowTitle,
+        hint: tr.promptRenameRowHint,
+        value: state.schedule[rIdx].proyecto
+      });
       if (!next || !next.trim()) return;
       state.schedule[rIdx].proyecto = next.trim();
       saveState();
@@ -791,16 +1387,20 @@
     }
 
     function renderCrews() {
+      const tr = t();
       const counts = {};
       state.schedule.forEach(row => {
         Object.values(row.days || {}).forEach(val => {
-          if (val) counts[val] = (counts[val] || 0) + 1;
+          if (val) {
+            const norm = normalizeCrewName(val);
+            counts[norm] = (counts[norm] || 0) + 1;
+          }
         });
       });
 
       const sel = document.getElementById("calCrewFilter");
       const cur = sel.value;
-      sel.innerHTML = `<option value="">Todas</option>` + state.crews.map(c => `<option value="${esc(c.name)}">${esc(c.name)} (${counts[c.name] || 0}d)</option>`).join("");
+      sel.innerHTML = `<option value="">${tr.allCrews}</option>` + state.crews.map(c => `<option value="${esc(c.name)}">${esc(c.name)} (${counts[c.name] || 0}d)</option>`).join("");
       sel.value = cur;
 
       document.getElementById("crewLegend").innerHTML = state.crews.map(c =>
@@ -808,19 +1408,20 @@
       ).join("");
 
       document.getElementById("crewListBox").innerHTML = state.crews.map((c, idx) => `
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:8px;gap:8px;flex-wrap:wrap;">
           <span class="crew-tag" style="background:${c.color};">${esc(c.name)}</span>
-          <span style="font-size:12px;color:var(--muted);">${counts[c.name] || 0} días asignados</span>
-          <button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deleteCrew(${idx})">Borrar</button>
+          <span style="font-size:12px;color:var(--muted);">${tr.daysAssigned(counts[c.name] || 0)}</span>
+          <button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="deleteCrew(${idx})">${esc(tr.delBtn)}</button>
         </div>
       `).join("");
     }
 
     function createCrew() {
-      const name = document.getElementById("newCrewName").value.trim();
+      const rawName = document.getElementById("newCrewName").value.trim();
+      const name = normalizeCrewName(rawName);
       const color = document.getElementById("newCrewColor").value;
       if (!name) return;
-      if (!state.crews.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+      if (!state.crews.some(c => normalizeCrewName(c.name).toLowerCase() === name.toLowerCase())) {
         state.crews.push({ name, color });
         saveState();
         document.getElementById("newCrewName").value = "";
@@ -828,36 +1429,51 @@
       }
     }
 
-    function deleteCrew(idx) {
+    async function deleteCrew(idx) {
+      const tr = t();
       const crew = state.crews[idx];
       if (!crew) return;
-      if (!confirm(`¿Borrar la cuadrilla "${crew.name}"?`)) return;
+      const ok = await askConfirm(tr.delBtn, tr.confirmDeleteCrew(crew.name));
+      if (!ok) return;
       state.crews.splice(idx, 1);
       saveState();
       renderAll();
     }
 
     function copyWhatsApp() {
+      const tr = t();
       const list = getFilteredJobs();
       const km = list.reduce((a, j) => a + parseKm(j.long), 0);
       const lines = [
-        `*Resumen de Trabajos (${list.length} | ${km} km)*`,
+        `*${tr.appTitle} (${list.length} | ${formatKm(km)})*`,
         ...list.slice(0, 25).map(j => `• #${j.id} *${j.cliente}* (${j.locacion}) ${j.pulgada || ""} ${j.long || ""} [${j.status}]${j.estadoFinal ? " - " + j.estadoFinal : ""}`)
       ];
       const text = lines.join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => alert("Resumen copiado al portapapeles.")).catch(() => prompt("Copiá el resumen:", text));
+        navigator.clipboard.writeText(text).then(() => showToast(tr.toastCopied)).catch(() => fallbackCopy(text, tr.toastCopied));
       } else {
-        prompt("Copiá el resumen:", text);
+        fallbackCopy(text, tr.toastCopied);
       }
     }
 
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      showToast(msg);
+    }
+
     function exportCSV() {
-      const headers = ["ID","NI","Cliente","Locacion","Ducto","Tramo","Pulgada","Long","Limp","Placas","Geo","MFL","TFI","Adic","Status","FechaRef","EstadoFinal","Notas"];
+      const headers = ["ID","NI","Cliente","Locacion","Ducto","Tramo","Pulgada","Long","Tipo","Limp","Placas","Geo","MFL","TFI","Adic","Status","FechaRef","EstadoFinal","Notas"];
       const csvRows = [
         headers.join(";"),
         ...state.jobs.map(j => [
-          j.id, j.ni, j.cliente, j.locacion, j.ducto, j.tramo, j.pulgada, j.long,
+          j.id, j.ni, j.cliente, j.locacion, j.ducto, j.tramo, j.pulgada, j.long, j.tipo,
           j.limp ? "x" : "", j.placas ? "x" : "", j.geo ? "x" : "", j.mfl ? "x" : "", j.tfi ? "x" : "",
           j.adic, j.status, j.fechaRef, j.estadoFinal, j.notas
         ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"))
@@ -870,6 +1486,7 @@
     }
 
     function importJSON(e) {
+      const tr = t();
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -879,24 +1496,31 @@
           if (Array.isArray(parsed.jobs) && Array.isArray(parsed.schedule)) {
             state = {
               jobs: parsed.jobs,
-              schedule: parsed.schedule,
-              crews: Array.isArray(parsed.crews) ? parsed.crews : INITIAL_CREWS,
-              settings: parsed.settings || state.settings
+              schedule: sanitizeSchedule(parsed.schedule),
+              crews: Array.isArray(parsed.crews) && parsed.crews.length
+                ? parsed.crews.map(c => ({ name: normalizeCrewName(c.name), color: c.color || "#0284c7" }))
+                : JSON.parse(JSON.stringify(INITIAL_CREWS)),
+              settings: Object.assign({ lang: "es", theme: "slate", compact: false, highlightOC: true }, parsed.settings || state.settings)
             };
             saveState();
             applySettings();
             renderAll();
-            alert("Respaldo importado.");
+            showToast(tr.toastImported);
+          } else {
+            showToast(tr.toastInvalidJson);
           }
         } catch (err) {
-          alert("Archivo JSON inválido.");
+          showToast(tr.toastInvalidJson);
         }
       };
       reader.readAsText(file);
+      e.target.value = "";
     }
 
-    function restoreOriginalData() {
-      if (!confirm("¿Restaurar todos los datos originales de la planilla?")) return;
+    async function restoreOriginalData() {
+      const tr = t();
+      const ok = await askConfirm(tr.restoreBtn, tr.confirmRestore);
+      if (!ok) return;
       state = {
         jobs: JSON.parse(JSON.stringify(INITIAL_JOBS)),
         schedule: buildInitialSchedule(),
@@ -906,6 +1530,7 @@
       saveState();
       applySettings();
       renderAll();
+      showToast(tr.toastRestored);
     }
 
     function downloadFile(filename, content, mime) {
